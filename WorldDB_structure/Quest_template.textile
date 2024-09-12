@@ -272,24 +272,28 @@ h4. QuestFlags
 
 This flag field defines more specifically the type of quest it is. Aside from the daily flag and sharable flag, this field is used just for grouping purposes and NOT for any other quest requirements. The quest requirements are calculated from non-zero values in other quest template fields. Also, while some of these flags are known, others have yet an unknown purpose and the comments below is simply guesswork on them.
 
-At the moment (rev 6055), the core does not actually handle these flags any differently (again, except for the daily flag and the sharable flag).
-
-|_. Bit|_. Name|_. Comments|
-|0|QUEST_FLAGS_NONE|No flags, so no groups assigned to this quest.|
-|1|QUEST_FLAGS_STAY_ALIVE|If the player dies, the quest is failed. (?)|
-|2|QUEST_FLAGS_EVENT|Escort quests or any other event-driven quests. If player in party, all players that can accept this quest will receive confirmation box to accept quest.|
-|4|QUEST_FLAGS_EXPLORATION|Involves the activation of an areatrigger.|
-|8|QUEST_FLAGS_SHARABLE|Allows the quest to be shared with other players.|
-|16|QUEST_FLAGS_NONE2|Unknown at this time and not used.|
-|32|QUEST_FLAGS_EPIC|Epic class quests (hunter) (??)|
-|64|QUEST_FLAGS_RAID|Raid or similiar player group needed for quest.|
-|128|QUEST_FLAGS_TBC|Added with or after TBC.|
-|256|QUEST_FLAGS_UNK2|Quest needs extra non-objective items dropped (eg. ReqSourceID fields) (?)|
-|512|QUEST_FLAGS_HIDDEN_REWARDS|Item and monetary rewards are hidden in the initial quest details page and in the quest log but will appear once ready to be rewarded.|
-|1024|QUEST_FLAGS_AUTO_REWARDED|These quests are automatically rewarded on quest complete.|
-|2048|QUEST_FLAGS_TBC_RACES|Blood elf/draenei starting zone quests.|
-|4096|QUEST_FLAGS_DAILY|Daily repeatable quests (only flag that the core applies specific behavior for)|
-|8192|QUEST_FLAGS_UNK5|Grizzly Hills PvP daily? Puts PvP-tag on? No idea.)|
+|_. Bit|_. Hex|_. Name|_. Comments|
+|0|0x00000000|QUEST_FLAGS_NONE|No flags, so no groups assigned to this quest|
+|1|0x00000001|QUEST_FLAGS_STAY_ALIVE|If the player dies, the quest is failed|
+|2|0x00000002|QUEST_FLAGS_PARTY_ACCEPT|Escort quests or any other event-driven quests. If player in party, all players that can accept this quest will receive confirmation box to accept it|
+|4|0x00000004|QUEST_FLAGS_EXPLORATION|Involves the activation of an areatrigger|
+|8|0x00000008|QUEST_FLAGS_SHARABLE|Allows the quest to be shared with other players|
+|16|0x00000010|QUEST_FLAGS_NONE2|Unknown at this time and not used|
+|32|0x00000020|QUEST_FLAGS_EPIC||
+|64|0x00000040|QUEST_FLAGS_RAID||
+|128|0x00000080|QUEST_FLAGS_TBC|Added with or after TBC|
+|256|0x00000100|QUEST_FLAGS_NO_MONEY_FROM_XP||
+|512|0x00000200|QUEST_FLAGS_HIDDEN_REWARDS|Item and monetary rewards are hidden in the initial quest details page and in the quest log but will appear once ready to be rewarded|
+|1024|0x00000400|QUEST_FLAGS_AUTO_REWARDED|These quests are automatically rewarded on quest complete|
+|2048|0x00000800|QUEST_FLAGS_TBC_RACES|Blood elf/draenei starting zone quests|
+|4096|0x00001000|QUEST_FLAGS_DAILY|Daily repeatable quests (only flag that the core applies specific behavior for)|
+|8192|0x00002000|QUEST_FLAGS_FLAGS_PVP||
+|16384|0x00004000|QUEST_FLAGS_UNAVAILABLE||
+|32768|0x00008000|QUEST_FLAGS_WEEKLY||
+|65536|0x00010000|QUEST_FLAGS_AUTOCOMPLETE||
+|131072|0x00020000|QUEST_FLAGS_DISPLAY_IN_TRACKER||
+|262144|0x00040000|QUEST_FLAGS_OBJ_TEXT||
+|524288|0x00080000|QUEST_FLAGS_AUTO_ACCEPT|starting zone - WotLK Only|
 
 Like all flag based fields, *QuestFlags* can be added for the different types of quest.
 

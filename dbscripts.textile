@@ -686,13 +686,13 @@ h4. CurrentSpellTypes
 ** Change (sheatheState) for a creature
 ** datalong = enum SheathState
 
-* *SCRIPT_COMMAND_SET_STRING_ID = 55*
-** Sets or removes "string_id#id":https://github.com/cmangos/issues/wiki/string_id for a WorldObject
-** datalong = string_id Id
-** datalong2 = apply - 0 remove, 1 add
-
 |Bit| Name             | Comment                   |
 |0|SHEATH_STATE_UNARMED|all weapons sheathed       |
 |1|SHEATH_STATE_MELEE  |melee weapon(s) unsheathed |
 |2|SHEATH_STATE_RANGED |ranged weapon(s) unsheathed|
+
+* *SCRIPT_COMMAND_SET_STRING_ID = 55*
+** Sets or removes "string_id#id":https://github.com/cmangos/issues/wiki/string_id for a WorldObject
+** datalong = string_id Id
+** datalong2 = apply - 0 remove, 1 add
 

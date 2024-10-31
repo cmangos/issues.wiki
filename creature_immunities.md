@@ -118,7 +118,8 @@ SetId of the Immunityset to Summarize all different Immunities, Default: 0
 
 -- CREATURE_EXTRA_FLAG_HASTE_SPELL_IMMUNITY
 ```
-(entry, 0, 1, 216), -- SPELL_AURA_HASTE_SPELLS
+(entry, 0, 1, 65), -- SPELL_AURA_MOD_CASTING_SPEED for classic
+(entry, 0, 1, 216), -- SPELL_AURA_HASTE_SPELLS for tbc+
 ```
 
 -- CREATURE_EXTRA_FLAG_POISON_IMMUNITY

@@ -371,7 +371,7 @@ We assume you have followed the instructions above and cloned the core repositor
   - ++-DCMAKE_INSTALL_PREFIX=~/cmangos/run++ to install into ++/home/username/cmangos/run++ folder, otherwise it will install to ++/opt/mangos++ by default.
   - ++-DPCH=1++ to compile with PCH mode (much faster after updates).
   - ++-DDEBUG=0++ to remove debug mode from compiling (recommended)
-  - ++-DBUILD_PLAYERBOT=ON++ to build with playerbots enabled
+  - ++-DBUILD_PLAYERBOTS=ON++ to build with playerbots enabled
   - Switch compiler (for problems such as the internal compiler error in gcc 11/12):
     ** ++-DCMAKE_C_COMPILER=/path/to/compiler++
     ** ++-DCMAKE_CXX_COMPILER=/path/to/compiler++
@@ -386,7 +386,7 @@ We assume you have followed the instructions above and cloned the core repositor
 
     ** Want compile CMaNGOS & the map extraction tools & playerbots (playerbots let players summon other characters from their account as bots)
 
- cmake ../mangos -DCMAKE_INSTALL_PREFIX=~/cmangos/run -DBUILD_EXTRACTORS=ON -DPCH=1 -DDEBUG=0 -DBUILD_PLAYERBOT=ON
+ cmake ../mangos -DCMAKE_INSTALL_PREFIX=~/cmangos/run -DBUILD_EXTRACTORS=ON -DPCH=1 -DDEBUG=0 -DBUILD_PLAYERBOTS=ON
 
     ** Want to switch to clang
 

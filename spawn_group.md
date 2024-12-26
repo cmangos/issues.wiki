@@ -151,3 +151,20 @@ Same as [`spawn_group`.`Name`](https://github.com/cmangos/issues/wiki/spawn_grou
 #### LinkedId - Linked Spawn Group ID
 
 One directional linkage to another spawn group for aggro. In some dungeons, you are forced to clear packs in iterative order or boss pull triggers aggro on several other groups. When Spawn Group with Id aggroes, LinkedId Spawn Group also aggroes.
+
+---
+
+## spawn_group_squad
+
+#### Id - Spawn Group ID
+
+#### SquadId - Spawn group local squad id - same squad gets spawned at the same time
+
+#### Guid - Guid of creature or GO which should belong to this squad
+
+#### Entry - Entry of creature or GO to be spawned for this guid in this squad
+
+Enables hand made squad randomization of entries in a spawn group. Will fully override spawn_group_entry logic.  
+Possible uses include spawning only subset of guids from whole group in a squad configuration.  
+When used without respawn override, when last member dies, whole group is put on cooldown for respawn time of last dying member on full wipe.  
+Squad randomizes again on full wipe outdoors. Inside dungeon is rolled once on start and then until reset remains the same.

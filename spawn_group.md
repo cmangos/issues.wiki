@@ -5,6 +5,7 @@ Tables:
 [spawn_group_entry](https://github.com/cmangos/issues/wiki/spawn_group#spawn_group_entry)  
 [spawn_group_formation](https://github.com/cmangos/issues/wiki/spawn_group#spawn_group_formation)  
 [spawn_group_linked_group](https://github.com/cmangos/issues/wiki/spawn_group#spawn_group_linked_group)
+[spawn_group_squad](https://github.com/cmangos/issues/wiki/spawn_group#spawn_group_squad)
 
 [waypoint_path](https://github.com/cmangos/issues/wiki/spawn_group#waypoint_path)
 [waypoint_path_name](https://github.com/cmangos/issues/wiki/spawn_group#waypoint_path_name)

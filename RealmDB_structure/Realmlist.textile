@@ -31,7 +31,7 @@ The name of the realm. This will appear in the realm selection list as well as i
 
 h4. address
 
-The public IP address of the world server. DO NOT use localhost or 127.0.0.1 in this field as this will cause a loop.
+The public IP address or FQDN of the world server. DO NOT use localhost or 127.0.0.1 in this field as this will cause a loop.
 
 h4. port
 

@@ -27,6 +27,8 @@ h4. guid
 
 A unique identifier given to each creature to distinguish one creature from another. Two creatures can NOT have same GUID.
 
+WoTLKDB reserved guid range 500000 - 599999 for Northrend ONLY creatures.
+
 h4. id
 
 The id of the template that is used when instantiating this creature. See "creature_template.entry":creature_template#entry

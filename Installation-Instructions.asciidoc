@@ -372,6 +372,7 @@ We assume you have followed the instructions above and cloned the core repositor
   - ++-DPCH=1++ to compile with PCH mode (much faster after updates).
   - ++-DDEBUG=0++ to remove debug mode from compiling (recommended)
   - ++-DBUILD_PLAYERBOTS=ON++ to build with playerbots enabled
+  - ++-DBUILD_AHBOT=ON++ to build with AHbot enabled
   - Switch compiler (for problems such as the internal compiler error in gcc 11/12):
     ** ++-DCMAKE_C_COMPILER=/path/to/compiler++
     ** ++-DCMAKE_CXX_COMPILER=/path/to/compiler++

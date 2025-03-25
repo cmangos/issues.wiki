@@ -415,7 +415,7 @@ Install CMaNGOS binary files (Windows)
 --------------------------------------
 * Transfer the files from your compile folder (likely ++C:\Mangos\mangos\bin\Win32_Release++) into ++C:\Mangos\run++
 * Go to ++C:\Mangos\mangos\src\game\AuctionHouseBot++ and copy ++ahbot.conf.dist.in++ to ++C:\Mangos\run++ and rename it to ++ahbot.conf++
-* If you compiled project with the PlayerBots enabled, go to ++C:\Mangos\mangos\src\game\PlayerBot++ and copy ++playerbot.conf.dist.in++ to ++C:\Mangos\run++ and rename it to ++playerbot.conf++
+* If you compiled project with the PlayerBots enabled, go to ++C:\Mangos\mangos\src\game\PlayerBot++ and copy ++aiplayerbot.conf.dist.in++ to ++C:\Mangos\run++ and rename it to ++aiplayerbot.conf++
 
 Extract files from the client
 -----------------------------
@@ -743,7 +743,7 @@ The files are:
 * mangosd.conf: Holds configuration for the mangosd executable
 * realmd.conf: Holds configuration for the realmd executable
 * (Very optional) ahbot.conf: Holds configuration for AHBot (by default disabled)
-* (optional, only if you enabled PlayerBots during compilation) playerbot.conf: Holds configuration for PlayerBots (by default disabled)
+* (optional, only if you enabled PlayerBots during compilation) aiplayerbot.conf: Holds configuration for PlayerBots (by default disabled)
 
 Most important to configure are the database settings. You will need this if you decided to use a different password/user then the "default" combination of mangos/mangos.
 

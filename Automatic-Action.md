@@ -1,5 +1,7 @@
 # Automatic Action
 
+## NOTE: This file documents the deprecated playerbot module, for the new playerbot module you can find [documentation here](https://github.com/cmangos/playerbots#playerbots).
+
 Your bots will perform certain tasks automatically. Other tasks you can tell them to automatically perform through commands.
 
 

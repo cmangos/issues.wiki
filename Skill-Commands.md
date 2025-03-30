@@ -1,5 +1,7 @@
 # Skill Commands
 
+## NOTE: This file documents the deprecated playerbot module, for the new playerbot module you can find [documentation here](https://github.com/cmangos/playerbots#playerbots).
+
 There alot of different tradeskills, and options for them.
 
 You can check The [TradeSkills](https://github.com/cmangos/issues/wiki/Bot-TradeSkills) page for more information as well.

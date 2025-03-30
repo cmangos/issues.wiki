@@ -1,5 +1,7 @@
 # InterAction Commands
 
+## NOTE: This file documents the deprecated playerbot module, for the new playerbot module you can find [documentation here](https://github.com/cmangos/playerbots#playerbots).
+
 More commands... Great!
 
 But they are useful! And with good macro skills, you can have most of your commands right at the click of a button.

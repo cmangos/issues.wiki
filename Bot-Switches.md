@@ -1,7 +1,8 @@
 # Bot Switches
 
-Switches work just like it sounds.. they turn settings for bots On, OFF, Or maybe just GO one time and stop.
+## NOTE: This file documents the deprecated playerbot module, for the new playerbot module you can find [documentation here](https://github.com/cmangos/playerbots#playerbots).
 
+Switches work just like it sounds.. they turn settings for bots On, OFF, Or maybe just GO one time and stop.
 
 ### Here are the switch commands:
 

@@ -1,5 +1,7 @@
 # Bot Interaction
 
+## NOTE: This file documents the deprecated playerbot module, for the new playerbot module you can find [documentation here](https://github.com/cmangos/playerbots#playerbots).
+
 Your bots will interact with pretty much anything you do!
 
 ### Merchants

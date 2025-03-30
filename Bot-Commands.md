@@ -1,5 +1,7 @@
 # Bot Commands
 
+## NOTE: This file documents the deprecated playerbot module, for the new playerbot module you can find [documentation here](https://github.com/cmangos/playerbots#playerbots).
+
 There are many commands for bots..  Some of which are optional, and rarely needed.
 
 Others, are sometimes carried out automatically.

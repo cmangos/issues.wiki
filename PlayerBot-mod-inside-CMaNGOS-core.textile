@@ -1,5 +1,7 @@
 h1. What is PlayerBot
 
+h2. NOTE: This file documents the deprecated playerbot module, for the new playerbot module you can find "documentation here.":https://github.com/cmangos/playerbots#playerbots
+
 The "PlayerBot Mod" is an optional core modification inside the CMaNGOS core.
 
 It lets you add additional characters from your account (normally up to 9), as bots that you control.

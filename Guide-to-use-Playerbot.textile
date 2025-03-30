@@ -22,7 +22,6 @@ h3. Available Bot Commands: Playerbot support for MaNGOS, Cmangos & mangosR2
 |_.<font color=grey>SYNTAX</font>|_.<font color=grey>DESCRIPTION</font>|
 |*.bot add* <font color=red>*_BOTNAME_*</font>|add character to world|
 |*.bot remove* <font color=red>*_BOTNAME_*</font>|remove character from world|
-You cannot add just a bot with any name, you should generate bots first and add a bot with it's generated name, or you can create your own second character and later add it as bot.
 
 h4. Currrently only used with the follow playerbot code: portalzero & portalclassic
 (All other code uses the new revised 'orders combat' command, to set bot roles)

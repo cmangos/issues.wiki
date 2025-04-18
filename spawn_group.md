@@ -21,6 +21,16 @@ Id - Spawn Group ID
 1-18999 for Classic (Eastern Kingdoms 0 & Kalimdor 1)
 19000-19999 for tbc-db added classic content, 19999-19000 for wotlk-db added classic content
 20000-29999 TBC (Outland 530)
+      for TBC Pls Use:
+      20000 - 20999
+      21000 - 21999 - TBC Ores/Herbs
+      22000 - 22999 - Hellfire Peninsula 
+      23000 - 23999 - Blades Edge Mountains
+      24000 - 24999 - Zangarmarsh
+      25000 - 25999 - Nagrand 
+      26000 - 26999 - Shadowmoon Valley 
+      27000 - 27999 - Terokkar
+      28000 - 28999 - Netherstorm
 30000-39999 WOTLK (Northrend 571)
       for WoTlk Pls Use:
       30000 - zul'drak

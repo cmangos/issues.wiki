@@ -7,6 +7,18 @@ h3. This is the list of tables in the regular 'mangos' database
 (Classic) (TBC) (WotLK) (Cata) - used since or only in a certain version of CMaNGOS-Core
 
 |Table|Content|
+|"ai_playerbot_enchants":https://github.com/cmangos/issues/wiki/ai_playerbot_enchants|?|
+|"ai_playerbot_help_texts":https://github.com/cmangos/issues/wiki/ai_playerbot_help_texts|?|
+|"ai_playerbot_named_location":https://github.com/cmangos/issues/wiki/ai_playerbot_named_location|?|
+|"ai_playerbot_rpg_races":https://github.com/cmangos/issues/wiki/ai_playerbot_rpg_races|?|
+|"ai_playerbot_texts":https://github.com/cmangos/issues/wiki/ai_playerbot_texts|?|
+|"ai_playerbot_texts_chance":https://github.com/cmangos/issues/wiki/ai_playerbot_texts_chance|?|
+|"ai_playerbot_travelnode":https://github.com/cmangos/issues/wiki/ai_playerbot_travelnode|?|
+|"ai_playerbot_travelnode_link":https://github.com/cmangos/issues/wiki/ai_playerbot_travelnode_link|?|
+|"ai_playerbot_travelnode_path":https://github.com/cmangos/issues/wiki/ai_playerbot_travelnode_path|?|
+|"ai_playerbot_weightscale_data":https://github.com/cmangos/issues/wiki/ai_playerbot_weightscale_data|?|
+|"ai_playerbot_weightscales":https://github.com/cmangos/issues/wiki/ai_playerbot_weightscales|?|
+|"ai_playerbot_zone_level":https://github.com/cmangos/issues/wiki/ai_playerbot_zone_level|?|
 |"achievement_criteria_requirement":https://github.com/cmangos/issues/wiki/achievement_criteria_requirement|contains what need to be done to complete an achievement criteria.|
 |"achievement_reward":https://github.com/cmangos/issues/wiki/achievement_reward|contains the rewards for achievements added with Wrath of the Lichking.|
 |"areatrigger_involvedrelation":https://github.com/cmangos/issues/wiki/areatrigger_involvedrelation (Reloadable)|Enable a trigger to finish one condition of a quest (explore)|
@@ -165,6 +177,8 @@ h3. This is the list of tables in the regular 'mangos' database
 |"spell_check":https://github.com/cmangos/issues/wiki/spell_check|?|
 |"spell_cone":https://github.com/cmangos/issues/wiki/spell_cone|holds Degrees for Cone spells|
 |"spell_elixir":https://github.com/cmangos/issues/wiki/spell_elixir (Reloadable)|holds elixir information to be used to properly stack the elixirs.|
+|"spell_group":https://github.com/cmangos/issues/wiki/spell_group|?|
+|"spell_group_spell":https://github.com/cmangos/issues/wiki/spell_group_spell|?|
 |"spell_facing":https://github.com/cmangos/issues/wiki/spell_facing|?|
 |"spell_learn_spell":https://github.com/cmangos/issues/wiki/spell_learn_spell (Reloadable)|holds information on spells that should be learned at the same time a player learns another spell.|
 |"spell_loot_template":https://github.com/cmangos/issues/wiki/spell_loot_template (Reloadable)|Spell loot|

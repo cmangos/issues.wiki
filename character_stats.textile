@@ -1,0 +1,104 @@
+Back to the "characters database":charactersdb_struct list of tables.
+
+h2. The `character&#95;stats` table
+
+This table holds characters' stats data to be used by external tools. The core only populates the table, but does not rely on its content in any way. Related core configuration settings: `PlayerSave.Stats.MinLevel`, `PlayerSave.Stats.SaveOnlyOnLogout`
+
+h3. Structure
+
+
+|*Field*|*Type*|*Null*|*Key*|*Default*|*Extra*|
+|"guid":character_stats#guid|int(10) unsigned|NO|PRIMARY|0||
+|"maxhealth":character_stats#maxhealth|int(10) unsigned|NO||0||
+|"maxpower1":character_stats#maxpower1|int(10) unsigned|NO||0||
+|"maxpower2":character_stats#maxpower2|int(10) unsigned|NO||0||
+|"maxpower3":character_stats#maxpower3|int(10) unsigned|NO||0||
+|"maxpower4":character_stats#maxpower4|int(10) unsigned|NO||0||
+|"maxpower5":character_stats#maxpower5|int(10) unsigned|NO||0||
+|"maxpower6":character_stats#maxpower6|int(10) unsigned|NO||0||
+|"maxpower7":character_stats#maxpower7|int(10) unsigned|NO||0||
+|"strength":character_stats#strength|int(10) unsigned|NO||0||
+|"agility":character_stats#agility|int(10) unsigned|NO||0||
+|"stamina":character_stats#stamina|int(10) unsigned|NO||0||
+|"intellect":character_stats#intellect|int(10) unsigned|NO||0||
+|"spirit":character_stats#spirit|int(10) unsigned|NO||0||
+|"armor":character_stats#armor|int(10) unsigned|NO||0||
+|"resHoly":character_stats#resHoly|int(10) unsigned|NO||0||
+|"resFire":character_stats#resFire|int(10) unsigned|NO||0||
+|"resNature":character_stats#resNature|int(10) unsigned|NO||0||
+|"resFrost":character_stats#resFrost|int(10) unsigned|NO||0||
+|"resShadow":character_stats#resShadow|int(10) unsigned|NO||0||
+|"resArcane":character_stats#resArcane|int(10) unsigned|NO||0||
+|"blockPct":character_stats#blockPct|float unsigned|NO||0||
+|"dodgePct":character_stats#dodgePct|float unsigned|NO||0||
+|"parryPct":character_stats#parryPct|float unsigned|NO||0||
+|"critPct":character_stats#critPct|float unsigned|NO||0||
+|"rangedCritPct":character_stats#rangedCritPct|float unsigned|NO||0||
+|"spellCritPct":character_stats#spellCritPct|int(10) unsigned|NO||0||
+|"attackPower":character_stats#attackPower|int(10) unsigned|NO||0||
+|"rangedAttackPower":character_stats#rangedAttackPower|int(10) unsigned|NO||0||
+|"spellPower":character_stats#spellPower|int(10) unsigned|NO||0||
+
+
+h4. guid
+
+The GUID of the character. See "character.guid":character#guid
+
+h4. maxhealth
+
+h4. maxpower1
+
+h4. maxpower2
+
+h4. maxpower3
+
+h4. maxpower4
+
+h4. maxpower5
+
+h4. maxpower6
+
+h4. maxpower7
+
+h4. strength
+
+h4. agility
+
+h4. stamina
+
+h4. intellect
+
+h4. spirit
+
+h4. armor
+
+h4. resHoly
+
+h4. resFire
+
+h4. resNature
+
+h4. resFrost
+
+h4. resShadow
+
+h4. resArcane
+
+h4. blockPct
+
+h4. dodgePct
+
+h4. parryPct
+
+h4. critPct
+
+h4. rangedCritPct
+
+h4. spellCritPct
+
+h4. attackPower
+
+h4. rangedAttackPower
+
+h4. spellPower
+

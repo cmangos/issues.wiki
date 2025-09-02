@@ -79,7 +79,29 @@ Second most important quality, deciding whether its fit for development and debu
 * Usage recommendation: Best option overall for 64bit for all purposes due to balance of speed and compatibility.
 
 
+== Runtime environment ==
 
+(The following info on runtime environments is taken from [https://www.msys2.org/docs/environments/#msvcrt-vs-ucrt MSYS2 documentation].)
+
+These are two variants of the C standard library on Microsoft Windows.
+
+=== MSVCRT ===
+
+MSVCRT (Microsoft Visual C++ Runtime) is available by default on all Microsoft Windows versions, but due to backwards compatibility issues is stuck in the past, not C99 compatible and is missing some features.
+
+* It isn't C99 compatible, for example the printf() function family, but...
+* mingw-w64 provides replacement functions to make things C99 compatible in many cases
+* It doesn't support the UTF-8 locale
+* Binaries linked with MSVCRT should not be mixed with UCRT ones because the internal structures and data types are different. (More strictly, object files or static libraries built for different targets shouldn't be mixed. DLLs built for different CRTs can be mixed as long as they don't share CRT objects, e.g. <code>FILE*</code>, across DLL boundaries.) Same rule is applied for MSVC compiled binaries because MSVC uses UCRT by default (if not changed).
+* Works out of the box on every version of Microsoft Windows.
+
+
+=== UCRT ===
+
+UCRT (Universal C Runtime) is a newer version which is also used by Microsoft Visual Studio by default. It should work and behave as if the code was compiled with MSVC.
+
+* Better compatibility with MSVC, both at build time and at run time.
+* It is included as part of the operating system in Windows 10 or later, and Windows Server 2016 or later. For older Windows versions, you have to provide it explicitly or depend on the user having it installed. More information about that can be found in [https://learn.microsoft.com/en-us/cpp/windows/universal-crt-deployment UCRT deployment].
 
 
 
@@ -120,16 +142,12 @@ In this example we will use Boost 1.64.0.
 # Done. Your MinGW toolchain now contains a ready-to-use Boost library. You can now safely remove the now empty folder we used to built into ("C:\Boost").
 
 
+= Troubleshooting =
 
+== CMake error: Could not find Boost ==
 
+One of the possible reasons for this problem specific to MinGW (apart from general ones described in [[FAQ-Frequently-Asked-Questions#i-have-issues-with-boost-during-compilation--cmake-generation-steps-and-im-on-windows|FAQ]] and [[Installation-Instructions#additional-remarks-regarding-boost-for-advanced-users-windows|Installation instructions]]) is CMake's FindBoost script not being able to properly determine <code>CMAKE_CXX_COMPILER_ARCHITECTURE_ID</code> value. This variable is used to construct <code>_boost_ARCHITECTURE_TAG</code>, which in turn used for constructing filenames for Boost libraries to find. That is a long running [https://gitlab.kitware.com/cmake/cmake/-/issues/18553 CMake problem].
 
+If your Boost library files use [https://www.boost.org/doc/user-guide/library-naming.html#_installed_library_names versioned naming layout] introduced in Boost 1.66, they will have have architecture tag included in their names, e.g. <code>-x64</code> in <code>libboost_filesystem-mgw15-mt-x64-1_87.a</code> for x86_64 architecture. If CMake fails to determie <code>CMAKE_CXX_COMPILER_ARCHITECTURE_ID</code>, <code>_boost_ARCHITECTURE_TAG</code> value will be an empty string, resulting in FindBoost script searching for files named like <code>libboost_filesystem-mgw15-mt-1_87.a</code> (among some other variations). You can see it happening by enabling <code>Boost_DEBUG</code>.
 
-
-
-
-
-
-
-
-
-
+In that case, the workaround proposed by CMake devs is to explicitly set <code>_boost_ARCHITECTURE_TAG</code> value by passing a variable named <code>Boost_ARCHITECTURE</code> to CMake project configuration. For example, if you are using CMake-gui on a x64 system, press "Add entry" button in the top right area of the CMake window and type in entry name "Boost_ARCHITECTURE" of type "string" with the value of "-x64", and reconfigure.

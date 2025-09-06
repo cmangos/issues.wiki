@@ -58,7 +58,7 @@ h3. This is the list of tables in the regular 'mangos' database
 |"creature_template":https://github.com/cmangos/issues/wiki/creature_template|contains the description of creatures.|
 |"creature_template_addon":https://github.com/cmangos/issues/wiki/creature_template_addon|defines different things that are applied on creature with a certain ENTRY when it is loaded.|
 |"creature_template_classlevelstats":https://github.com/cmangos/issues/wiki/creature_template_classlevelstats|Unit Base Stats|
-|"creature_template_spells":https://github.com/cmangos/issues/wiki/creature_template_spells|holds creature spell data|
+|"creature_template_spells":https://github.com/cmangos/issues/wiki/creature_template_spells|obsolete|
 |"costum_texts":https://github.com/cmangos/issues/wiki/costum_texts|?|
 |"db_version":https://github.com/cmangos/issues/wiki/db_version|contains the version of the DB in use.|
 |"dbscript_random_templates":https://github.com/cmangos/issues/wiki/dbscript_random_templates|holds randomize texts and relay scripts|

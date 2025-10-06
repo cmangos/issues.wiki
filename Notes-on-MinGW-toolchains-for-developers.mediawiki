@@ -151,3 +151,21 @@ One of the possible reasons for this problem specific to MinGW (apart from gener
 If your Boost library files use [https://www.boost.org/doc/user-guide/library-naming.html#_installed_library_names versioned naming layout] introduced in Boost 1.66, they will have have architecture tag included in their names, e.g. <code>-x64</code> in <code>libboost_filesystem-mgw15-mt-x64-1_87.a</code> for x86_64 architecture. If CMake fails to determie <code>CMAKE_CXX_COMPILER_ARCHITECTURE_ID</code>, <code>_boost_ARCHITECTURE_TAG</code> value will be an empty string, resulting in FindBoost script searching for files named like <code>libboost_filesystem-mgw15-mt-1_87.a</code> (among some other variations). You can see it happening by enabling <code>Boost_DEBUG</code>.
 
 In that case, the workaround proposed by CMake devs is to explicitly set <code>_boost_ARCHITECTURE_TAG</code> value by passing a variable named <code>Boost_ARCHITECTURE</code> to CMake project configuration. For example, if you are using CMake-gui on a x64 system, press "Add entry" button in the top right area of the CMake window and type in entry name "Boost_ARCHITECTURE" of type "string" with the value of "-x64", and reconfigure.
+
+== Compile error: 'mutex' in namespace 'std' does not name a type ==
+
+Consider switching to MinGW distribution with [[Notes-on-MinGW-toolchains-for-developers#posix-threading-model | POSIX threading model]].
+
+== Assembler error: file too big / too many sections ==
+
+Is likely to happen if you are doing a Debug build type. Pass <code>-mbig-obj</code> flag to assembler by adding <code>-Wa,-mbig-obj</code> to <code>CMAKE_CXX_FLAGS</code>. This flag is the equivalent of MSVC's <code>/bigobj</code>.
+
+== Tips for cross-compiling for Windows under Linux ==
+
+* Compile error: <code>'_isnan' / '_finite' was not declared in this scope</code> - explicitly unset <code>__STRICT_ANSI__</code> compiler macro by adding <code>-U__STRICT_ANSI__</code> to <code>CMAKE_CXX_FLAGS</code>. See https://gcc.gnu.org/onlinedocs/cpp/Common-Predefined-Macros.html and <code>math.h</code> header file shipped with your MinGW distribution for reference.
+
+* Build error: <code>xcopy not found for libshared.a</code> - manually patch <code>src/shared/CMakeLists.txt</code> to use "cp" instead of "xcopy" for *.dll copying. I.e. change the line <code>COMMAND xcopy /Y \"${LibFolder}\\*.dll\" \"${DEV_BIN_DIR}\\*.dll\")</code> to <code>COMMAND cp "${DEV_PROVIDED_LIBS_FOLDER}/*.dll" "${DEV_BIN_DIR}/")</code>, then regenerate project in CMake.
+
+* Compiler error: <code>timeapi.h: No such file or directory</code>, or some other header file - two possible origins for these, either your MinGW distro does not ship the required file (get yourself another/newer version that ships it, or put the file to your MinGW include dir manually), or the filename case does not match the one used in CMaNGOS code that imports it (create a symlink with the case the code expects).
+
+* Build error: <code>No rule to make target 'mangos-wotlk/dep/lib/x64_release/libcrypto.lib', needed by 'bin/x64_Release/mangosd.exe'. Stop.</code> - directory path/filename case for the file does not match the one used in top level CMakeLists file, either rename them appropriately or create a symlink.

@@ -141,6 +141,11 @@ below.
 | 35 | EVENT_T_DEATH_PREVENTED          | unused                                             | NU                                           | NU         | NU        |  | | Expires when Death prevention (Action 42) kicks in                                                                                                                                                                                                                                                                                                                       |
 | 36 | EVENT_T_TARGET_NOT_REACHABLE		| eventId | eventId | NU | NU | | | |
 | 37 | EVENT_T_SPELL_CAST| SpellId| 0| NU | NU | | | on successful spell cast|
+| 38 | EVENT_T_BOARD_VEHICLE|creature:<br>0-exiting<br> 1-entering<br> 2-both|Seat Id<br>or<br> -1 - any seat)| | | | | Expires when a vehicle is entered or exited based on param 1|
+| 39 | EVENT_T_PASSENGER_BOARDED|creature(vehicle):<br>0-exiting<br> 1-entering<br> 2-both|Seat Id<br>or<br> -1 - any seat| | | | | Expires when the creature(vehicle) is entered or exited based on param 1|
+| 40 | EVENT_T_VEHICLE_RETURN|Seat Id<br>or<br> -1 - any seat|| | | | | Expires when the passenger in this seat returns to the vehicle|
+| 41 | EVENT_T_PASSENGER_SPAWN|Seat Id<br>or<br> -1 - any seat|| | | | | Expires when the vehicle spawns a passenger in this seat|
+| 42 | EVENT_T_PASSENGER_CONTROL_END|Seat Id<br>or<br> -1 - any seat|| | | | | Expires when the passenger switches from a seat that has control to a non-controlling seat|
 
 Now that all of the supported events have been listed and described, we
 shall now move on to the actions that can be performed.

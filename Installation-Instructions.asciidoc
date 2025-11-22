@@ -43,7 +43,7 @@ choco install -y git cmake make boost-msvc-14.1 vcredist-all mysql vscode dbeave
 Notes:
 
 - You'll need to add cmake to https://www.architectryan.com/2018/03/17/add-to-the-path-on-windows-10/[PATH] after installing. Default install location is `C:\Program Files\CMake\bin`.
-- You also need to add `BOOST_ROOT` to your environment variables. Boost is located in `C:/local/boost_SOMEVERSION`.
+- You also need to add `BOOST_ROOT` to your environment variables. Boost is located in `C:/local/boost_SOMEVERSION`. For CMAKE versions 3.30 and later, must be set to `C:/local/boost_SOMEVERSION/libplatform-msvc-compilerversion/cmake`.
 
 ### Install manually:
 

@@ -411,11 +411,6 @@ We assume you have followed the instructions above and cloned the core repositor
  cp realmd.conf.dist realmd.conf
  cp anticheat.conf.dist anticheat.conf
 
-Install CMaNGOS binary files (Windows)
---------------------------------------
-* Transfer the files from your compile folder (likely ++C:\Mangos\mangos\bin\Win32_Release++) into ++C:\Mangos\run++
-* Go to ++C:\Mangos\mangos\src\game\AuctionHouseBot++ and copy ++ahbot.conf.dist.in++ to ++C:\Mangos\run++ and rename it to ++ahbot.conf++
-* If you compiled project with the PlayerBots enabled, go to ++C:\Mangos\mangos\src\game\PlayerBot++ and copy ++aiplayerbot.conf.dist.in++ to ++C:\Mangos\run++ and rename it to ++aiplayerbot.conf++
 
 Extract files from the client
 -----------------------------

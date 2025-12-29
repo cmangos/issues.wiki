@@ -20,7 +20,8 @@ Gossip ID from "gossip&#95;menu&#95;id":creature_template#gossip_menu_id and "ga
 
 h4. text&#95;id
 
-Reference to "npc&#95;text.id":npc_text#ID.
+Reference to "npc&#95;text&#95;broadcast&#95;text.id":npc_text_broadcast_text#ID. - previously: ("npc&#95;text.id":npc_text#ID.)
+NOTE: Not all texts were moved to `npc_text_broadcast_text` yet. Older data may still be in `npc_text` 
 
 h4. script&#95;id
 

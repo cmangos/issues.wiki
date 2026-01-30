@@ -85,6 +85,10 @@ This is the text type of the text. "enum SpellListFlags"
 
 | Id| TargetConditionId| Comment|
 | ---| ---| ---|
+|-4501|45|GetVictim() IS_ATTACKING_ME & !IN_MELEE_RANGE|
+
+| Id| EnemyConditionId| Comment|
+| ---| ---| ---|
 
 #### TargetId
 

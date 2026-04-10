@@ -82,11 +82,11 @@ While GCC 11.3 is known to work for some users, it is recommended to upgrade you
 
 ### Fedora
   dnf install epel-release
-  dnf install git make cmake gcc g++ mariadb-server mariadb-devel libtool boost-devel boost-static
+  dnf install git make cmake gcc g++ mariadb-server mariadb-devel libtool boost-devel boost-static zlib-ng-compat-devel zlib-ng-compat-static
 
 ### RockyLinux/AlmaLinux/Oracle Linux
   dnf config-manager --set-enabled crb
-  dnf install git make cmake gcc g++ mariadb-server mariadb-devel libtool boost-devel boost-static
+  dnf install git make cmake gcc g++ mariadb-server mariadb-devel libtool boost-devel boost-static zlib-ng-compat-devel zlib-ng-compat-static
 
 ### Arch Linux
 

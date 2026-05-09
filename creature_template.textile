@@ -474,21 +474,31 @@ Note: This field should only be used as an override if the model's default Speed
 
 h4. Detection
 
-Aggro Range, more info to come
+Aggro Range
 
-(Default Value Is: 20)
+(Default Value Is: 18)
 
 h4. CallForHelp
 
-more info to come
+CallForHelp Radius
+
+If Value is 0, defaults back to mangosd.conf "CreatureFamilyAssistanceRadius" (5)
+
+(Default Value Is: 5)
 
 h4. Pursuit
 
-more info to come
+Pursuit Timer until Leash, 0 means "no Leash".
+
+(Default Value Is: 15000)
 
 h4. Leash
 
-more info to come
+Leash Range from spawn.
+
+If Value is 0, defaults back to mangosd.conf "LeashRadius" (30)
+
+(Default Value Is: 30)
 
 h4. UnitClass
 

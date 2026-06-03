@@ -213,11 +213,13 @@ These values are 2^ID taken from "CharRaces.dbc":CharRaces.dbc
 |77|Alliance Quest (Classic)|
 |128|Troll|
 |178|Horde Quest (Classic)|
+|255|All Races (Classic)|
 |256|Goblin|
 |512|Blood Elf|
 |690|Horde Quest (Until Cata)|
 |1024|Draenei|
 |1101|Alliance Quest (Until Cata)|
+|1791|All Races (TBC & WotLK)|
 |2097152|Worgen|
 
 h4. RequiredSkillValue

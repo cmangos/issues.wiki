@@ -8,6 +8,8 @@ Designed to enable case-by-case targeting and scripting (using conditions) for p
 
 Best example is Dash ability, which is not meant to be used while in melee and not chasing in any way. Previously this logic was estimated through guesswork functions and logic hardcoded in core. It is meant to fully remove the guesswork once an entry for a spell is defined in this table and use the supplied column data as the only logic.
 
+Hunter pet is scripted using CreatureEntry - 1
+
 ### Structure
 
 | Field| Type| Null| Key| Default| Comment|

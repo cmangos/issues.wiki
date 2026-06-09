@@ -12,7 +12,7 @@ Best example is Dash ability, which is not meant to be used while in melee and n
 
 | Field| Type| Null| Key| Default| Comment|
 | ---|---| ---|--- |--- |--- |
-|[CreatureEntry](https://github.com/cmangos/issues/wiki/creature_spell_list#CreatureEntry)|int(11) unsigned|NO|Primary Key|0|creature_template entry - Primary Key #1|
+|[CreatureEntry](https://github.com/cmangos/issues/wiki/creature_spell_list#CreatureEntry)|int(11) unsigned|NO|Primary Key|0|[creature_template.Entry](https://github.com/cmangos/issues/wiki/creature_template#entry) - Primary Key #1|
 |[SpellId](https://github.com/cmangos/issues/wiki/creature_spell_list#SpellId)|int(11) unsigned|YES|NULL|0|SpellId|
 |[CombatCondition](https://github.com/cmangos/issues/wiki/creature_spell_list#CombatCondition)|int(11) unsigned|YES|NULL|0|[combat_condition](https://github.com/cmangos/issues/wiki/combat_condition#Id)|
 |[TargetId](https://github.com/cmangos/issues/wiki/creature_spell_list#TargetId)|int(11) unsigned|YES|NULL|0|Targeting ID - enum SpellListTargetingHardcoded|

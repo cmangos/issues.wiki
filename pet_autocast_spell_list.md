@@ -1,0 +1,1 @@
+Table `pet_autocast_spell_list`

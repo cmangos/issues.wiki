@@ -39,6 +39,9 @@ This field contains a bitmask that controls on what types of spell damages the p
 |16|0x10|SPELL_SCHOOL_FROST|Frost Damage|
 |32|0x20|SPELL_SCHOOL_SHADOW|Shadow Damage|
 |64|0x40|SPELL_SCHOOL_ARCANE|Arcane Damage|
+|124|7C|SPELL_SCHOOL_MASK_SPELL|All but Holy or Physical Damage|
+|126|7E|SPELL_SCHOOL_MASK_MAGIC|All but Physical Damage|
+|127|7F|SPELL_SCHOOL_MASK_ALL|All Damage|
 
 h4. SpellFamilyName
 

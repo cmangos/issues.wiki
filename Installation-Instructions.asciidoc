@@ -489,69 +489,33 @@ And enter your password in the following dialogue (similar in all other next ste
 +
 This will create a user (name mangos, password mangos) with rights to the databases "mangos" (world-db), characters and realmd
 
-Initialize world database:
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-From the C:\Mangos folder invoke (in Git bash):
+Initialize databases:
+~~~~~~~~~~~~~~~~~~~~~
+Four databases must be initialized. These are the: world, characters, logs, and realmd databases.
 
-* ++mysql -uroot -p classicmangos < mangos/sql/base/mangos.sql++
+The commands to do so will look like so: ++mysql -uroot -p <era><database> < mangos/sql/base/<file>++
 
-**If you're working with mangos-tbc:**
+Note that this command assumes that you are currently in the C:\mangos folder.
 
-* ++mysql -uroot -p tbcmangos < mangos/sql/base/mangos.sql++
+Replace <era> with 'classic' for Classic, 'tbc' for The Burning Crusade, or 'wotlk' for Wrath of the Lich King. Replace <database> and <file> with the values in the table below. Execute the command for each row in the table.
 
-**If you're working with mangos-woltk:**
+[cols="1,1"]
+|===
+|Database |File
+|mangos
+|mangos.sql
 
-* ++mysql -uroot -p wotlkmangos < mangos/sql/base/mangos.sql++
-+
-This will create an empty world database.
+|characters
+|characters.sql
 
-Initialize characters database:
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-From the C:\Mangos folder invoke (in Git bash):
+|logs
+|logs.sql
 
-* ++mysql -uroot -p classiccharacters < mangos/sql/base/characters.sql++
+|realmd
+|realmd.sql
+|===
 
-**If you're working with mangos-tbc:**
-
-* ++mysql -uroot -p tbccharacters < mangos/sql/base/characters.sql++
-
-**If you're working with mangos-woltk:**
-
-* ++mysql -uroot -p wotlkcharacters < mangos/sql/base/characters.sql++
-+
-This will create an empty characters database.
-
-Initialize logs database:
-~~~~~~~~~~~~~~~~~~~~~~~~~
-From the C:\Mangos folder invoke (in Git bash):
-
-* ++mysql -uroot -p classiclogs < mangos/sql/base/logs.sql++
-
-**If you're working with mangos-tbc:**
-
-* ++mysql -uroot -p tbclogs < mangos/sql/base/logs.sql++
-
-**If you're working with mangos-woltk:**
-
-* ++mysql -uroot -p wotlklogs < mangos/sql/base/logs.sql++
-+
-This will create an empty logs database.
-
-Initialize realmd database:
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
-From the C:\Mangos folder invoke (in Git bash):
-
-* ++mysql -uroot -p classicrealmd < mangos/sql/base/realmd.sql++
-
-**If you're working with mangos-tbc:**
-
-* ++mysql -uroot -p tbcrealmd < mangos/sql/base/realmd.sql++
-
-**If you're working with mangos-wotlk:**
-
-* ++mysql -uroot -p wotlkrealmd < mangos/sql/base/realmd.sql++
-+
-This will create an empty realmd database.
+As an example, the logs database for the Wrath of the Lich King era can be initialized with the following command: ++mysql -uroot -p wotlklogs < mangos/sql/base/logs.sql++, while the realmd database would be initialized with: ++mysql -uroot -p wotlkrealmd < mangos/sql/base/realmd.sql++
 
 Metrics database:
 ~~~~~~~~~~~~~~~~~

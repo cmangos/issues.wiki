@@ -311,6 +311,7 @@ Step-by-step Guide::
 --
  * Confirm
 - To make sure all programs are aware of the added environment variable reboot your system.
+- PARITCULARITY: If CMake can't find boost itself, due to some recent CMake changes, modify BOOST_DIR in CMake with the boost folder wich contain "Boostconfig.cmake": Ex: "C:\local\boost_1_91_0\lib64-msvc-14.5\cmake\Boost-1.91.0"
 
 Additional remarks regarding boost for advanced users (Windows)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

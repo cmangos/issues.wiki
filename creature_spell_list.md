@@ -44,10 +44,12 @@ Primary Key #2, Priority
 
 This is the text type of the text. "enum SpellListFlags"
 
-```
-    SPELL_LIST_FLAG_SUPPORT_ACTION  = 1,
-    SPELL_LIST_FLAG_RANGED_ACTION   = 2, // previously known as main ranged spell in EAI
-```
+| Id| Name| Comment|
+| ---| ---| ---|
+|1|SPELL_LIST_FLAG_SUPPORT_ACTION|Requires ChanceSupportAction|
+|2|SPELL_LIST_FLAG_RANGED_ACTION|Requires ChanceRangedAttack - previously known as main ranged spell in EAI|
+|4|SPELL_LIST_FLAG_CATEGORY_COOLDOWN|imposes category cooldown instead of normal cooldown|
+|8|SPELL_LIST_FLAG_NON_BLOCKING|executes spell outside of rolling for one action, should be instant TODO: check if its not identical to SPELL_ATTR_EX4_ALLOW_CAST_WHILE_CASTING|
 
 #### CombatCondition
 

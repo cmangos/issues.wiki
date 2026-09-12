@@ -633,52 +633,54 @@ MaxLevelMana = ROUND (2680*2) = 5360 (5360)
 
 h4. DamageMultiplier
 
-This field is the PRIMARY Field for adjusting and setting the Min/Max Damage Values for an NPC.
+This field is the PRIMARY Field for adjusting and setting the Min/Max Auto Attack Damage Values for an NPC.
 
-Damage Calculation Formulas
+Damage Calculation Formula:
 
-MIN MELEE DAMAGE = (((Creature_Template_Classlevelstats.BaseDamageExp? * Creature_Template.DamageVariance) + (Creature_Template_Classlevelstats.BaseMeleeAttackPower / 14)) * (Creature_Template.BaseMeleeAttackTime / 1000)) * Creature_Template.Dmg_Multiplier
+MinMeleeDmg = ((creature_template_classlevelstats.BaseDamageExp? - creature_template_classlevelstats.BaseDamageExp? * creature_template.DamageVariance / 2) + (creature_template_classlevelstats.BaseMeleeAttackPower / 14.0f)) * creature_template.DamageMultiplier;
 
-MAX MELEE DAMAGE = ((((Creature_Template_Classlevelstats.BaseDamageExp? * Creature_Template.DamageVariance) * 1.5) + (Creature_Template_Classlevelstats.BaseMeleeAttackPower / 14)) * (Creature_Template.BaseMeleeAttackTime / 1000)) * Creature_Template.Dmg_Multiplier
+MaxMeleeDmg = ((creature_template_classlevelstats.BaseDamageExp? + creature_template_classlevelstats.BaseDamageExp? * creature_template.DamageVariance / 2) + (creature_template_classlevelstats.BaseMeleeAttackPower / 14.0f)) * creature_template.DamageMultiplier;
 
-Note: ? = Expansion Value of The NPC
+Note: "?" = Expansion Value of The NPC - creature_template.expansion
 
-Some NPC Have Damage Multipliers Applied To Increase Their Damage Above That Of a Normal NPC Of The Same Level.
+I am sure people are asking... WHY is there more than just a simple Damage Multiplier Involved To Boost NPC Damage? Here is the only logical answer.
+With some NPCs (Like Bosses) Who have Multipliers in the range of 20 - 75 Min and Max Damage values can fluctuate into VERY Large Ranges.
+So What Blizz has done is create a Co-Efficient System of 2 Values to help reign in Min/Max Damage Values so if you require a Set Min/Max Damage For an NPC it can scale the BaseDamage.
+So after being put though the Formula The Min and Max Damage values will be within the Required Range.
+DamageVariance is a Co-Efficient used in Damage Calculations To Limit the MinMeleeDmg & MaxMeleeDmg Range.
 
-I am sure people are asking... WHY is there more then just a simple Damage Multiplier Involved To Boost NPC Damage? Here is the only logical answer. With some NPC (Like Bosses) Who have Multipliers in the range of 20 - 75 Min and Max Damage values can fluctuate into VERY Large Ranges. So What Blizz has done is create a Co-Efficient System of 2 Values to help Reign in Max Damage Values so if you require a Set Min/Max Damage For an NPC it can scale the BaseDamage so after being put though the Formula The Min and Max Damage values will be within the Required Range. Damage Variance is used to reduce the Max Damage Value. For NPC Who Do NOT Have an altered Damage Variance the Default Value used is 1 (Normal Variance = 1).
+-------------------------------------------------------
+Here are two examples of a NPC Melee Damage Calculation
+-------------------------------------------------------
 
------------------------------------------------------
-Here is an Example of an NPC Melee Damage Calculation
------------------------------------------------------
-Nexus-Prince Shaffar = Unit Class 2 (BOSS)
-Level 66: BaseDamage = 78.472 / Melee AttackPower = 266 / Base Melee Attack Time = 2000
-Bestiary Min Dmg: 1136
-Bestiary Max Dmg: 1593
-Damage Variance: 1.0 (No Variance)
-Damage Multiplier: 5.83 (Calculated Value)
+Bestiary (~Patch 2.3+) lists Sneed (Entry = 643) with a range of 97 - 129 damage at Level 20
+UnitClass 1 (CLASS_WARRIOR) / Expansion: 0 (Classic).
+Level 20: BaseDamageExp0 = 12.1029 / BaseMeleeAttackPower = 70
+Bestiary Min Dmg: 97 / Bestiary Max Dmg: 129
+DamageVariance: 0.4 (In this case Default 0.4)
+DamageMultiplier: 6.60 (Calculated Value)
 
-CalculatedMinMeleeDmg=ROUND(((BaseDamage * Damage Variance) + (Base Melee Attackpower / 14)) * (Base Attack Time/1000)) * Damage Multiplier
-= ((((78.472 * 1.0) + (266/14)) * (2000/1000)) * 5.83
-= (((78.472) + 19) * 2) = 194.944 * 5.83 = 1136.52352
+MinMeleeDmg = ((creature_template_classlevelstats.BaseDamageExp? - creature_template_classlevelstats.BaseDamageExp? * creature_template.DamageVariance / 2) + (creature_template_classlevelstats.BaseMeleeAttackPower / 14.0f)) * creature_template.DamageMultiplier;
+MinMeleeDmg = ((12.1029 - 12.1029 * 0.40 / 2) + (70 / 14)) * 6.60 = 96.90
+MaxMeleeDmg = ((creature_template_classlevelstats.BaseDamageExp? + creature_template_classlevelstats.BaseDamageExp? * creature_template.DamageVariance / 2) + (creature_template_classlevelstats.BaseMeleeAttackPower / 14.0f)) * creature_template.DamageMultiplier;
+MaxMeleeDmg = ((12.1029 + 12.1029 * 0.40 / 2) + (70 / 14)) * 6.60 = 128.85
 
-CalculatedMaxMeleeDmg=ROUND((((BaseDamage * Damage Variance) * 1.5) + (Base Melee Attack Power / 14)) * (Base Attack Time/1000)) * Damage Multiplier
-= ((((78.472 * 1.0) * 1.5) + (266/14)) * (2000/1000)) * 5.83
-= (((117.708) + 19) * 2) = 273.416 * 5.83 = 1594.01528
+-------------------------------------------------------
 
-Bestiary lists Sneed with a range of 97 - 129 damage. He attacks once every 2 seconds (unconfirmed). Given the formula above ...
-
-97 = X * ((9.6823) + (70 / 14)) * (2000 / 1000)
-129 = X * ((9.6823 * 1.5) + (70 / 14)) * (2000 / 1000)
-
-NOTE: 
-
-Very Slight Rounding Errors of 1 or 2 Damage Might Occur... This was due to Rounding When Generating BaseDamage Values in Calculations.
+Bestiary: Nexus-Prince Shaffar (18344)
+UnitClass: 2 (CLASS_PALADIN) / Expansion: 1 (Burning Crusade)
+Level 66: BaseDamageExp1 = 151.47 / BaseMeleeAttackPower = 266
+Bestiary Min Dmg: 1136 / Bestiary Max Dmg: 1593
+DamageVariance: 0.38 (Calculated Value)
+DamageMultiplier: 8.00 (Calculated Value)
+= ((151.47 - 151.47 * 0.38 / 2) + (266 / 14)) * 8.00 = 1136
+= ((151.47 + 151.47 * 0.38 / 2) + (266 / 14)) * 8.00 = 1593
 
 h4. DamageVariance
 
-Damage Variance is a Co-Efficient used in Damage Calculations To Limit the Min/Max Damage Range.
+DamageVariance is a Co-Efficient used in Damage Calculations To Limit the MinMeleeDmg / MaxMeleeDmg Range.
 
-Default Value is 1 (Normal) ===> See "DamageMultiplier":#DamageMultiplier for More Information
+The Default DamageVariance is 0.4.
 
 h4. ArmorMultiplier
 

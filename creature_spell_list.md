@@ -57,6 +57,8 @@ This is the text type of the text. "enum SpellListFlags"
 
 | Id| SelfConditionID| Comment|
 | ---| ---| ---|
+|101 |142|NUMBER_OF_MELEE_ATTACKERS GREATER_THAN 0|
+||||
 |1099 |867|HEALTH_PERCENT LESS_THAN 100|
 |541|122|HEALTH_PERCENT LESS_THAN 95|
 |1289 |1015|HEALTH_PERCENT LESS_THAN 90|

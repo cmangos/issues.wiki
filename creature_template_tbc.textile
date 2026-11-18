@@ -342,7 +342,7 @@ Some Known Flag Values Are:
 
 h4. ExtraFlags
 
-This Field Controls the Application Of Flags That Controls Certain NPC Specific Attributes.
+This Field Controls the Application Of Flags That Controls Certain NPC Specific Attributes - enum CreatureFlagsExtra.
 
 |Bit|Hex|Name|Description|
 |1|0x00000001|CREATURE_EXTRA_FLAG_INSTANCE_BIND|creature kill bind instance with killer and killer's group|
@@ -350,10 +350,10 @@ This Field Controls the Application Of Flags That Controls Certain NPC Specific 
 |4|0x00000004|CREATURE_EXTRA_FLAG_NO_PARRY|creature can't parry|
 |8|0x00000008|CREATURE_EXTRA_FLAG_NO_PARRY_HASTEN|creature can't counter-attack at parry|
 |16|0x00000010|CREATURE_EXTRA_FLAG_NO_BLOCK|creature can't block|
-|32|0x00000020|CREATURE_EXTRA_FLAG_NO_CRUSH|creature can't do crush attacks|
-|64|0x00000040|CREATURE_EXTRA_FLAG_NO_XP_AT_KILL|creature kill not provide XP|
+|32|0x00000020|CREATURE_EXTRA_FLAG_RUN_DURING_WANDER|15% chance during wander (random movement)|
+|64|0x00000040|CREATURE_EXTRA_FLAG_SPECIAL|Loaded into the world on start|
 |128|0x00000080|CREATURE_EXTRA_FLAG_INVISIBLE|creature is always invisible for player (mostly trigger creatures)|
-|256|0x00000100|CREATURE_EXTRA_FLAG_REUSE||
+|256|0x00000100|CREATURE_EXTRA_FLAG_UNUSED3||
 |512|0x00000200|CREATURE_EXTRA_FLAG_AGGRO_ZONE|creature sets itself in combat with zone on aggro|
 |1024|0x00000400|CREATURE_EXTRA_FLAG_GUARD|creature is a guard|
 |2048|0x00000800|CREATURE_EXTRA_FLAG_NO_CALL_ASSIST|creature shouldn't call for assistance on aggro|
@@ -367,9 +367,9 @@ This Field Controls the Application Of Flags That Controls Certain NPC Specific 
 |524288|0x00080000|CREATURE_EXTRA_FLAG_FORCE_ATTACKING_CAPABILITY|SetForceAttackingCapability(true); for nonattackable, nontargetable creatures that should be able to attack nontheless|
 |1048576|0x00100000|CREATURE_EXTRA_FLAG_DYNGUID|Temporary transition flag - spawns of this entry use dynguid system|
 |2097152|0x00200000|CREATURE_EXTRA_FLAG_COUNT_SPAWNS|count creature spawns in Map*|
-|4194304|0x00400000|CREATURE_EXTRA_FLAG_IGNORE_FEIGN_DEATH|Ignores Feign Death|
+|4194304|0x00400000|CREATURE_EXTRA_FLAG_UNUSED4||
 |8388606|0x00800000|CREATURE_EXTRA_FLAG_DUAL_WIELD_FORCED|creature is alwyas dual wielding (even if unarmed)|
-|16777216|0x01000000|CREATURE_EXTRA_FLAG_NO_SKILL_GAINS|Does not give weapon skill gains to attacker|
+|16777216|0x01000000|CREATURE_EXTRA_FLAG_UNUSED5||
 
 h4. CreatureTypeFlags
 

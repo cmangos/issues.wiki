@@ -80,6 +80,7 @@ h3. Structure
 |"KillCredit2":creature_template_tbc#killcredit2|int(11) unsigned|NO||0||
 |"MechanicImmuneMask":creature_template_tbc#mechanicimmunemask|int(10) unsigned|NO||0||
 |"SchoolImmuneMask":Creature_template_tbc#schoolimmunemask|int(10) unsigned|NO||0||
+|"ImmunityFlags":creature_template#immunityFlags|int(10) unsigned|NO||0||
 |"ResistanceHoly":creature_template_tbc#resistanceholy|int(10) unsigned|NO||0||
 |"ResistanceFire":creature_template_tbc#resistancefire|smallint(5)|NO||0||
 |"ResistanceNature":creature_template_tbc#resistancenature|smallint(5)|NO||0||
@@ -855,6 +856,15 @@ This makes the NPC immune to specific spell schools.
 |SPELL_SCHOOL_ARCANE|64|
 
 To combine spell school immunities just add values. Immune to everything corresponds to the value 127.
+
+h4. ImmunityFlags
+
+This makes the NPC immune to specific enum class CreatureImmunityFlags.
+
+|_. Type|_. Bitmask||
+|AREA_EFFECT_IMMUNE |1|IsAOEImmune()|
+|CHAIN_EFFECT_IMMUNE |2|IsChainImmune()|
+|AVAILABLE_ON_CLIENT |4|wotlk+|
 
 h4. ResistanceHoly
 

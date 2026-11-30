@@ -263,7 +263,7 @@ This Field Allows The Manual Application Of Unit Flags To NPC. This Is a Bitmask
 Some Known Possible Flags Are:
 
 |*Bitmask*|*Decimal*|*Name*|*Comments*|
-|0x00000001|1|UNIT_FLAG_UNK_0|Movement checks disabled, likely paired with loss of client control packet. We use it to add custom cliffwalking to GM mode until actual usecases will be known.|
+|0x00000001|1|UNIT_FLAG_SERVER_CONTROLLED|a player with this flag is not client controlled (client: CGUnit_C::IsClientControlled); retail sends it for some stunned players, never to their own client|
 |0x00000002|2|UNIT_FLAG_SPAWNING|Spawning in - not attackable|
 |0x00000004|4|UNIT_FLAG_CLIENT_CONTROL_LOST|Generic unspecified loss of control initiated by server script, movement checks disabled, paired with loss of client control packet.|
 |0x00000008|8|UNIT_FLAG_PLAYER_CONTROLLED|players, pets, totems, guardians, companions, charms, any units associated with players|

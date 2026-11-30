@@ -291,12 +291,12 @@ This Field Allows The Manual Application Of Unit Flags To NPC. This Is a Bitmask
 Some Known Possible Flags Are:
 
 |*Bitmask*|*Decimal*|*Name*|*Comments*|
-|0x00000001|1|UNIT_FLAG_UNK_0|Movement checks disabled, likely paired with loss of client control packet. We use it to add custom cliffwalking to GM mode until actual usecases will be known.|
+|0x00000001|1|UNIT_FLAG_SERVER_CONTROLLED|a player with this flag is not client controlled (client: CGUnit_C::IsClientControlled); retail sends it for some stunned players, never to their own client|
 |0x00000002|2|UNIT_FLAG_SPAWNING|Spawning in - not attackable|
 |0x00000004|4|UNIT_FLAG_CLIENT_CONTROL_LOST|Generic unspecified loss of control initiated by server script, movement checks disabled, paired with loss of client control packet.|
 |0x00000008|8|UNIT_FLAG_PLAYER_CONTROLLED|players, pets, totems, guardians, companions, charms, any units associated with players|
 |0x00000010|16|UNIT_FLAG_EVADING_HOME|TBC+ unsure what version, used in CG_Unit_C::CanSwim|
-|0x00000020|32|UNIT_FLAG_PREPARATION|don't take reagents for spells with SPELL_ATTR_EX5_NO_REAGENT_WHILE_PREP|
+|0x00000020|32|UNIT_FLAG_PREPARATION|TBC+ don't take reagents for spells with SPELL_ATTR_EX5_NO_REAGENT_WHILE_PREP|
 |0x00000040|64|UNIT_FLAG_UNK_6|Related to Movement? often paired with UNIT_FLAG_SWIMMING|
 |0x00000080|128|UNIT_FLAG_NOT_ATTACKABLE_1|UNIT_FLAG_PVP + UNIT_FLAG_NOT_ATTACKABLE_1 = UNIT_FLAG_NON_PVP_ATTACKABLE - blue color target (NON_PVP_ATTACKABLE)|
 |0x00000100|256|UNIT_FLAG_IMMUNE_TO_PLAYER|Target is immune to players|

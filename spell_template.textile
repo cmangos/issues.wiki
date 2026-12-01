@@ -103,6 +103,7 @@ h3. Structure
 ||"SchoolMask":spell_template#schoolmask|INT(11) UNSIGNED|NO||0||
 ||"IsServerSide":spell_template#isserverside|INT(11) UNSIGNED|NO||0||
 ||"AttributesServerside":spell_template#attributesserverside|INT(11) UNSIGNED|NO||0||
+||"EffectMiscServerside1":spell_template#effectmiscserverside1|INT(11) UNSIGNED|NO||0||
 
 h3. Description of the fields
 
@@ -906,6 +907,8 @@ h4. EffectBasePoints1
 
 Value added to EffectBaseDice1
 
+For SPELL_EFFECT_SUMMON (28), "EffectMiscServerside1":spell_template#effectmiscserverside1 tells what the value stands for: health, number of units, seat, ride spell or level.
+
 h4. EffectMechanic
 
 The mechanic of the effect with the same id `N` (e.g. `EffectMechanic1` relates to `Effect1`). There are up to three effects, N = {1,2,3}. See "Mechanic":spell_template#mechanic.
@@ -1090,6 +1093,14 @@ h4. EffectChainTarget1
 
 h4. EffectItemType1
 
+Changes meaning per effect.
+
+* Effects that create an item, such as SPELL_EFFECT_CREATE_ITEM (24): the item entry.
+* SPELL_AURA_CHANNEL_DEATH_ITEM (86): the item the caster gets when the target dies.
+* Classic and TBC, aura that acts on other spells (SPELL_AURA_ADD_FLAT_MODIFIER, SPELL_AURA_ADD_PCT_MODIFIER and similar): mask of the spells it affects. A spell of the same "SpellFamilyName":spell_template#spellfamilyname is affected when its "SpellFamilyFlags":spell_template#spellfamilyflags share a bit with this mask. The column holds 32 bits, the low half of the 64-bit SpellFamilyFlags. A row of "spell_affect":spell_affect for the same spell and effect replaces it with a 64-bit mask. TBC sets these masks in sql/base/dbc/cmangos_fixes/SpellAffect.sql.
+
+WotLK reads the mask of affected spells from EffectSpellClassMask1_1 to EffectSpellClassMask3_3 (three 32-bit parts per effect) instead.
+
 h4. EffectMiscValue1
 
 Changes meaning per effect. For SPELL_EFFECT_DISPEL it is for example enum DispelType.
@@ -1097,6 +1108,8 @@ Changes meaning per effect. For SPELL_EFFECT_DISPEL it is for example enum Dispe
 h4. EffectMiscValueB1
 
 Changes meaning per effect. Added in patch 2.1. SPELL_EFFECT_SUMMON (28) uses it for SummonProperties.dbc ID values for example.
+
+For a summon, "EffectMiscServerside1":spell_template#effectmiscserverside1 sets what EffectBasePoints1 stands for; when it is 0, the core guesses it from these SummonProperties values.
 
 value1 = enum SummonPropGroup
 value2 = 
@@ -1259,5 +1272,27 @@ h4. AttributesServerside
 |0x1|SPELL_ATTR_SS_PREVENT_INVIS|Faerie Fire type of spells which prevent invis and stealth|
 |0x2|SPELL_ATTR_SS_AOE_CAP|AOE Damage Cap affected spell|
 |0x4|SPELL_ATTR_SS_IGNORE_EVADE|Aura will not be removed on evade|
+
+h4. EffectMiscServerside1
+
+TBC and WotLK. Serverside value, not in the DBC: what "EffectBasePoints1":spell_template#effectbasepoints1 stands for in a SPELL_EFFECT_SUMMON (28) effect. No other effect reads it. EffectMiscServerside2 and EffectMiscServerside3 do the same for the second and third effect. Set it in sql/base/dbc/cmangos_fixes/Spell.sql when the guess below is wrong. - enum class SpellEffectBasePointsAffect
+
+|*Id*|*Enum*|*Cores*|*Description*|
+|0|NONE|TBC, WotLK|Not set: guessed from the summon properties, see below|
+|1|HEALTH|TBC, WotLK|One unit, the base points are its max health. Auras and stats do not change this max health; an entry change of the creature (UpdateEntry) gives it the template health again|
+|2|NUM_UNITS_MIN_ONE|TBC, WotLK|The base points are the number of units summoned, at least one|
+|3|SEAT_NUMBER|WotLK|One unit. Vehicle summon: the player who summons it boards it in this seat (1 to 7); 0 keeps the seat of the ride spell|
+|4|RIDE_SPELL|WotLK|One unit. Vehicle summon: the player who summons it boards it with this spell, which must apply SPELL_AURA_CONTROL_VEHICLE (236); with any other spell the player does not board|
+|5|CREATURE_LEVEL|WotLK|One unit, the base points are its level, unless it takes its template level (companions) or its summoner's level (friendly summons, titled summons that are not wild)|
+|6|MAX_SUMMONS|not implemented|Max Summons (Totem Slot). One unit, base points unused|
+|7|NUM_UNITS_FAIL_BELOW_ONE|not implemented|Num Units (fail if less than 1). One unit, base points unused|
+
+In TBC, values 3 to 7 give one unit and leave the base points unused.
+
+When the value is 0, the core guesses it from the SummonProperties.dbc entry in "EffectMiscValueB1":spell_template#effectmiscvalueb1:
+* title 4 (totem): health, without the fixed max health of value 1;
+* WotLK, group 4 or 5 (vehicles): seat number if the base points are 0 to 7, else ride spell;
+* any other summon except group 3 (controllable), slot 5 (critter) and, in WotLK, engineering trinkets: number of units;
+* otherwise: one unit, base points unused.
 
 ---

@@ -53,17 +53,17 @@ h3. Structure
 ||"StackAmount":spell_template#stackamount|INT(11) UNSIGNED|NO||0||
 ||"Totem1":spell_template#totem1|INT(11) UNSIGNED|NO||0||
 ||"Totem2":spell_template#totem2|INT(11) UNSIGNED|NO||0||
-||"Reagent1":spell_template#reagent1|INT(11) UNSIGNED|NO||0||
+||"Reagent1":spell_template#reagent1|INT(11)|NO||0||
 ||"ReagentCount1":spell_template#reagentcount1|INT(11) UNSIGNED|NO||0||
-||"EquippedItemClass":spell_template#equippeditemclass|INT(11) UNSIGNED|NO||-1||
-||"EquippedItemSubClassMask":spell_template#equippeditemsubclassmask|INT(11) UNSIGNED|NO||0||
-||"EquippedItemInventoryTypeMask":spell_template#equippediteminventorytypemask|INT(11) UNSIGNED|NO||0||
+||"EquippedItemClass":spell_template#equippeditemclass|INT(11)|NO||-1||
+||"EquippedItemSubClassMask":spell_template#equippeditemsubclassmask|INT(11)|NO||0||
+||"EquippedItemInventoryTypeMask":spell_template#equippediteminventorytypemask|INT(11)|NO||0||
 ||"Effect1":spell_template#effect1|INT(11) UNSIGNED|NO||0||
-||"EffectDieSides1":spell_template#effectdiesides1|INT(11) UNSIGNED|NO||0||
+||"EffectDieSides1":spell_template#effectdiesides1|INT(11)|NO||0||
 ||"EffectBaseDice1":spell_template#effectbasedice1|INT(11) UNSIGNED|NO||0||
 ||"EffectDicePerLevel1":spell_template#effectdiceperlevel1|FLOAT|NO||0||
 ||"EffectRealPointsPerLevel1":spell_template#effectrealpointsperlevel1|FLOAT|NO||0||
-||"EffectBasePoints1":spell_template#effectbasepoints1|INT(11) UNSIGNED|NO||0||
+||"EffectBasePoints1":spell_template#effectbasepoints1|INT(11)|NO||0||
 ||"EffectMechanic1":spell_template#EffectMechanic1|INT(11) UNSIGNED|NO||0||
 ||"EffectImplicitTargetA1":spell_template#EffectImplicitTargetA1|INT(11) UNSIGNED|NO||0||
 ||"EffectImplicitTargetB1":spell_template#EffectImplicitTargetB1|INT(11) UNSIGNED|NO||0||
@@ -73,7 +73,7 @@ h3. Structure
 ||"EffectMultipleValue1":spell_template#effectmultiplevalue1|FLOAT|NO||0||
 ||"EffectChainTarget1":spell_template#effectchaintarget1|INT(11) UNSIGNED|NO||0||
 ||"EffectItemType1":spell_template#effectitemtype1|INT(11) UNSIGNED|NO||0||
-||"EffectMiscValue1":spell_template#effectmiscvalue1|INT(11) UNSIGNED|NO||0||
+||"EffectMiscValue1":spell_template#effectmiscvalue1|INT(11)|NO||0||
 ||"EffectMiscValueB1":spell_template#effectmiscvalueb1|INT(11)|NO||0||
 ||"EffectTriggerSpell1":spell_template#effecttriggerspell1|INT(11) UNSIGNED|NO||0||
 ||"EffectPointsPerComboPoint1":spell_template#effectpointspercombopoint1|FLOAT|NO||0||
@@ -93,14 +93,16 @@ h3. Structure
 ||"DmgClass":spell_template#dmgclass|INT(11) UNSIGNED|NO||0||
 ||"PreventionType":spell_template#preventiontype|INT(11) UNSIGNED|NO||0||
 ||"StanceBarOrder":spell_template#StanceBarOrder||||||
-||"DmgMultiplier1":spell_template#dmgmultiplier1|INT(11) UNSIGNED|NO||0||
+||"DmgMultiplier1":spell_template#dmgmultiplier1|FLOAT|NO||0||
 ||"MinFactionId":spell_template#MinFactionId||||||
 ||"MinReputation":spell_template#MinReputation||||||
 ||"RequiredAuraVision":spell_template#RequiredAuraVision||||||
 ||"TotemCategory1":spell_template#totemcategory1|INT(11) UNSIGNED|NO||0||
 ||"TotemCategory2":spell_template#totemcategory2|INT(11) UNSIGNED|NO||0||
 ||"AreaId":spell_template#areaid|INT(11) UNSIGNED|NO||0||
-||"SchoolMask":spell_template#schoolmask|INT(11) UNSIGNED|NO||0||
+||"SchoolMask":spell_template#schoolmask|INT(11) UNSIGNED|NO||1||
+||"EffectBonusCoefficient1":spell_template#effectbonuscoefficient1|FLOAT|NO||0||
+||"EffectBonusCoefficientFromAP1":spell_template#effectbonuscoefficientfromap1|FLOAT|NO||0||
 ||"IsServerSide":spell_template#isserverside|INT(11) UNSIGNED|NO||0||
 ||"AttributesServerside":spell_template#attributesserverside|INT(11) UNSIGNED|NO||0||
 ||"EffectMiscServerside1":spell_template#effectmiscserverside1|INT(11) UNSIGNED|NO||0||
@@ -1259,6 +1261,14 @@ h4. SchoolMask
 
 From TBC onwards, spells can have multiple schools, handled by Bitmask. Best example is either Fel Lightning in Magisters Terrace or Frostfire bolt WOTLK mage spell
 
+h4. EffectBonusCoefficient1
+
+Spell power coefficient of the effect: the spell power bonus added to the effect is multiplied by it, then by the level penalty. When this column and EffectBonusCoefficientFromAP1 are both 0, a creature that no player controls uses 1, other casters get no spell power bonus.
+
+h4. EffectBonusCoefficientFromAP1
+
+Attack power coefficient of the effect: this fraction of the caster's attack power (ranged attack power for ranged spells) is added to the value done by the effect.
+
 h4. IsServerSide
 
 |*Id*|*Description*|
@@ -1272,6 +1282,7 @@ h4. AttributesServerside
 |0x1|SPELL_ATTR_SS_PREVENT_INVIS|Faerie Fire type of spells which prevent invis and stealth|
 |0x2|SPELL_ATTR_SS_AOE_CAP|AOE Damage Cap affected spell|
 |0x4|SPELL_ATTR_SS_IGNORE_EVADE|Aura will not be removed on evade|
+|0x8|SPELL_ATTR_SS_FACING_BACK|The caster must face the target's back, else the cast fails with SPELL_FAILED_NOT_BEHIND|
 
 h4. EffectMiscServerside1
 

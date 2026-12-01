@@ -11,6 +11,7 @@ h3. Structure
 |"version":Db_version#version|varchar(120)|YES||NULL||
 |"creature_ai_version":Db_version#creature_ai_version|varchar(120)|YES||NULL||
 |"cache_id":Db_version#cache_id|INT(10)|YES||0||
+|"required_<revision>":Db_version#required|bit(1)|YES||NULL||
 
 
 h3. Description of the fields
@@ -18,3 +19,7 @@ h3. Description of the fields
 h4. version
 
 The version of the database that is in use. The contents of this field identifies the database name and version that is in use and is also displayed at mangos startup.
+
+h4. required_<revision>
+
+Its name is the last core update applied to the database, for example required_s2494_01_mangos_creature_immunity_flags. mangosd does not start when it differs from REVISION_DB_MANGOS in src/shared/revision_sql.h, and names the updates to apply from sql/updates/mangos.

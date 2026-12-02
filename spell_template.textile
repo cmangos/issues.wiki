@@ -72,7 +72,7 @@ h3. Structure
 ||"EffectAmplitude1":spell_template#effectamplitude1|INT(11) UNSIGNED|NO||0||
 ||"EffectMultipleValue1":spell_template#effectmultiplevalue1|FLOAT|NO||0||
 ||"EffectChainTarget1":spell_template#effectchaintarget1|INT(11) UNSIGNED|NO||0||
-||"EffectItemType1":spell_template#effectitemtype1|INT(11) UNSIGNED|NO||0||
+||"EffectItemType1":spell_template#effectitemtype1|INT(11) UNSIGNED (TBC: BIGINT(20) UNSIGNED)|NO||0||
 ||"EffectMiscValue1":spell_template#effectmiscvalue1|INT(11)|NO||0||
 ||"EffectMiscValueB1":spell_template#effectmiscvalueb1|INT(11)|NO||0||
 ||"EffectTriggerSpell1":spell_template#effecttriggerspell1|INT(11) UNSIGNED|NO||0||
@@ -1099,7 +1099,7 @@ Changes meaning per effect.
 
 * Effects that create an item, such as SPELL_EFFECT_CREATE_ITEM (24): the item entry.
 * SPELL_AURA_CHANNEL_DEATH_ITEM (86): the item the caster gets when the target dies.
-* Classic and TBC, aura that acts on other spells (SPELL_AURA_ADD_FLAT_MODIFIER, SPELL_AURA_ADD_PCT_MODIFIER and similar): mask of the spells it affects. A spell of the same "SpellFamilyName":spell_template#spellfamilyname is affected when its "SpellFamilyFlags":spell_template#spellfamilyflags share a bit with this mask. The column holds 32 bits, the low half of the 64-bit SpellFamilyFlags. A row of "spell_affect":spell_affect for the same spell and effect replaces it with a 64-bit mask. TBC sets these masks in sql/base/dbc/cmangos_fixes/SpellAffect.sql.
+* Classic and TBC, aura that acts on other spells (SPELL_AURA_ADD_FLAT_MODIFIER, SPELL_AURA_ADD_PCT_MODIFIER and similar): mask of the spells it affects. A spell of the same "SpellFamilyName":spell_template#spellfamilyname is affected when its "SpellFamilyFlags":spell_template#spellfamilyflags share a bit with this mask. In TBC the column holds the full 64-bit mask, and sql/base/dbc/cmangos_fixes/SpellAffect.sql sets these masks. In Classic it holds 32 bits, the low half of the 64-bit SpellFamilyFlags. In both, a row of "spell_affect":spell_affect for the same spell and effect replaces it with a 64-bit mask.
 
 WotLK reads the mask of affected spells from EffectSpellClassMask1_1 to EffectSpellClassMask3_3 (three 32-bit parts per effect) instead.
 

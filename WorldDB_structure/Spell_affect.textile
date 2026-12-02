@@ -23,7 +23,7 @@ The effect index of the effect that applies the aura with the flat or percent mo
 
 h4. SpellFamilyMask
 
-Mask of the spells the modifier affects, matched against their 64-bit SpellFamilyFlags. It replaces EffectItemType of the spell effect in "spell_template":spell_template#effectitemtype1, which holds only the low 32 bits. Classic and TBC; WotLK reads EffectSpellClassMask from spell_template and has no spell_affect table.
+Mask of the spells the modifier affects, matched against their 64-bit SpellFamilyFlags. It replaces EffectItemType of the spell effect in "spell_template":spell_template#effectitemtype1 (64 bits in TBC, only the low 32 bits in Classic). Classic and TBC; WotLK reads EffectSpellClassMask from spell_template and has no spell_affect table.
 
 h4. SpellFamilyName
 

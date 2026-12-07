@@ -77,3 +77,5 @@ So with this we can define targets for a spell (assuming that the targets for th
 |4|effects 0 and 1|
 |5|effect 1|
 |6|effect 0|
+
+An effect with unit area, cone or near caster targets that every row of the spell leaves out is not filtered by this table: it gets every unit its target type finds, as in a spell without rows, and a spell script can then filter them in its CheckTarget hook.

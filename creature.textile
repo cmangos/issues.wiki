@@ -27,7 +27,10 @@ h4. guid
 
 A unique identifier given to each creature to distinguish one creature from another. Two creatures can NOT have same GUID.
 
-WoTLKDB reserved guid range 500000 - 599999 for Northrend ONLY creatures.
+|*DB*|*Reserved / Reuseable Value*|*Comment*|
+|Classic DB|1-100k|reserved guid range useable for classic used content|
+|TBC-DB|5300000 - 5309999|reserved guid range useable for Outland content - Map 530|
+|WoTLK-DB|500000 - 599999|reserved guid range useable for WoTLK content|
 
 h4. id
 

@@ -69,9 +69,21 @@ Flags - enum CreatureGroupFlags
     CREATURE_GROUP_AGGRO_TOGETHER    = 0x01,
     CREATURE_GROUP_RESPAWN_TOGETHER  = 0x02,
     CREATURE_GROUP_EVADE_TOGETHER    = 0x04,
+    CREATURE_GROUP_FORMATION_MIRRORING = 0x10, // mirrors position during linear path movement
 ```
 
-Flags - enum SpawnGroupFlags // flags that are common between both creature and gos (GO groups currently have no unique flags)
+Flags - enum GameObjectGroupFlags
+
+```
+    GAMEOBJECT_GROUP_KEEP_SPAWNS_IN_DUNGEON = 0x20,
+```
+
+In a dungeon, a gameobject group with this flag uses again only the spots picked at its first spawn, as creature groups do:
+a taken object (chest opened, herb gathered) is not replaced on another spot, its own spot spawns again after its respawn time.
+Without the flag, a taken object is replaced at once on another free spot of the group. Only useful when the group has more
+spots than MaxCount and a MaxCount of 2 or more.
+
+Flags - enum SpawnGroupFlags // flags that are common between both creature and gos
 
 ```
     SPAWN_GROUP_DESPAWN_ON_COND_FAIL = 0x08,

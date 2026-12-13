@@ -57,6 +57,7 @@ Type - Type of group - 0 creature, 1 gameobject (enum SpawnGroupType)
 ```
 
 MaxCount - Maximum count of spawns that can be spawned at a time for whole group. If set to 0, automatically calculated from either spawns or entries, whichever lower.  
+A spawn of the group that waits for its respawn time (taken or killed, not back yet) still counts in MaxCount: the group does not replace it on another spot before that time ends, then fills a free spot.  
 
 WorldState - Evaluates condition from conditions table. Intended to be used in connection with type CONDITION_ACTIVE_GAME_EVENT 12, CONDITION_ACTIVE_HOLIDAY 26 and CONDITION_WORLDSTATE 42 conditions only for performance and safety reasons. Consult [worldstate](https://github.com/cmangos/issues/wiki/Worldstates) for more information.  
 
@@ -72,17 +73,6 @@ Flags - enum CreatureGroupFlags
     CREATURE_GROUP_FORMATION_MIRRORING = 0x10, // mirrors position during linear path movement
 ```
 
-Flags - enum GameObjectGroupFlags
-
-```
-    GAMEOBJECT_GROUP_KEEP_SPAWNS_IN_DUNGEON = 0x20,
-```
-
-In a dungeon, a gameobject group with this flag uses again only the spots picked at its first spawn, as creature groups do:
-a taken object (chest opened, herb gathered) is not replaced on another spot, its own spot spawns again after its respawn time.
-Without the flag, a taken object is replaced at once on another free spot of the group. Only useful when the group has more
-spots than MaxCount and a MaxCount of 2 or more.
-
 Flags - enum SpawnGroupFlags // flags that are common between both creature and gos
 
 ```
@@ -90,6 +80,8 @@ Flags - enum SpawnGroupFlags // flags that are common between both creature and 
 ```
 
 StringId - [string_id](string_id#id) - will be set to all spawns of spawn_group
+
+RespawnOverrideMin / RespawnOverrideMax - When set, a member that is taken or killed gets a respawn time between these two values instead of its own spawntimesecs. Outdoors, when the last member is gone, the whole group also waits this time before it spawns again. Never 0: a taken gameobject with a respawn time of 0 does not despawn.  
 
 ---
 ## spawn_group_spawn

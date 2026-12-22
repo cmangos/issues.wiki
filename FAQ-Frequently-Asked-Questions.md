@@ -31,8 +31,13 @@ As for content completeness, again it is impossible to say which is best. We'd l
 ### Error: "MySQL is not recognized as an internal or external command"
 * You need to add MySQL to your path environment so that windows recognizes the command by default. See [here](http://dev.mysql.com/doc/mysql-windows-excerpt/5.1/en/mysql-installation-windows-path.html) for a walk through from MySQL.
 
-### I have issues with BOOST during compilation / CMake generation steps and i'm on Windows!
-* Check BOOST_ROOT and BOOST_LIBRARYDIR environmental variables, check [this](https://github.com/cmangos/issues/wiki/CMake-to-Boost-Version-Compatibility-Table) page for version compatibility (often all it takes to fix is to roll back the boost version or upgrading CMake).
+### I have issues with BOOST during compilation / CMake generation steps!
+* You no longer have to install Boost, CMake downloads it. Remove the BOOST_ROOT and BOOST_LIBRARYDIR environment variables, delete your build folder and configure again.
+* CMake 3.25 or newer is required.
+* If you want to use your own Boost, see the [Installation Instructions](https://github.com/cmangos/issues/wiki/Installation-Instructions#own-boost).
+
+### My server stopped with "the connection to the MySQL server is lost"
+* This is intended: without its database the server cannot save anything, so it stops. Check your database server, then start CMaNGOS again.
 
 ### My server has errors when I try to start it
 * First you should review the [Installation Instructions](https://github.com/cmangos/issues/wiki/Installation-Instructions) again to be sure you didn't miss any steps and that every step was done according to the instructions.  

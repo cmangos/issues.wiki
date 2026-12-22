@@ -23,18 +23,11 @@ Installation of many of the software packages below can be made much easier thro
 **Most of the installation instructions that follow are carried out via Terminal.**
 
 
-**Boost lib**
+**OpenSSL**
 
-The network part of CMaNGOS relies on the Boost library. We can install Boost with Homebrew:
-`$ brew install boost`
+`$ brew install openssl`
 
-Boost libraries should be found in the directory `/usr/local/opt`. If they are not, we must copy them to this location. Homebrew may install boost in `/usr/local/Cellar`, so look there first.
-
-We will also need to let MacOS know where the Boost libraries reside. We can save the path to and reload our zsh profile by executing the following commands:
-```
-$ echo "export DYLD_LIBRARY_PATH=/usr/local/opt/boost/lib:DYLD_LIBRARY_PATH" >> ~/.zshrc"
-$ source ~/.zshrc
-``` 
+Boost does not have to be installed, CMake downloads it. If you added a `DYLD_LIBRARY_PATH` for Boost to your `~/.zshrc`, you can remove it.
 
 
 **MySQL Community Database Server**
@@ -54,6 +47,8 @@ Git comes with Xcode, so it needn't be installed separately. The official git we
 
 CMake configures our Makefiles, which are in turn used to compile our code. We can install CMake with:
 `$ brew install cmake`
+
+Version 3.25 or newer is required.
 
 
 Once this software is installed, we can move to the next step.
@@ -96,7 +91,7 @@ We will now compile our application
 
 ```
 $ mkdir build && cd build
-$ cmake ../mangos-wotlk -DCMAKE_INSTALL_PREFIX=\../mangos/run -DBUILD_EXTRACTORS=ON -DPCH=1 -DDEBUG=0
+$ cmake ../mangos-wotlk -DCMAKE_INSTALL_PREFIX=\../mangos/run -DBUILD_EXTRACTORS=ON -DPCH=1 -DDEBUG=0 -DOPENSSL_ROOT_DIR=$(brew --prefix openssl)
 ```
 
 If we've made it this far, we're ready to build:

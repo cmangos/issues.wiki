@@ -18,7 +18,7 @@ Don't forget that we are volunteers and donating our spare time to the project, 
 
   - `git rev-parse HEAD`: **commit hash** is much better than saying "latest release from github" (the meaning you think it has is lost a few hours after you've built the core)
 
-  - Versions of **CMake** and **Boost** used (check compatibility table [here][3])
+  - Version of **CMake** used, and the `Boost: using ...` line that it prints (see [here][3])
 
   - In what **mode** the core was built? `DEBUG`? `RELEASE`? `RelWithDebugInfo` or maybe something else?
   
@@ -41,5 +41,5 @@ Don't forget that we are volunteers and donating our spare time to the project, 
 [0]: http://www.catb.org/~esr/faqs/smart-questions.html
 [1]: https://github.com/cmangos/issues/issues/new/choose
 [2]: https://support.discordapp.com/hc/en-us/articles/210298617-Markdown-Text-101-Chat-Formatting-Bold-Italic-Underline-
-[3]: https://github.com/cmangos/issues/wiki/CMake-to-Boost-Version-Compatibility-Table
+[3]: https://github.com/cmangos/issues/wiki/Installation-Instructions#own-boost
 [4]: https://duckduckgo.com/?q=how+to+use+gdb&t=ffab&ia=web

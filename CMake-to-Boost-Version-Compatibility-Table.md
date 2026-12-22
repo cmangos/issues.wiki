@@ -1,3 +1,9 @@
+# Not needed anymore
+
+Since December 2026 CMake downloads the Boost that CMaNGOS is tested with, so there is no version to match by hand. CMake 3.25 or newer is required. See [Boost in the Installation Instructions](https://github.com/cmangos/issues/wiki/Installation-Instructions#own-boost), also if you want to use your own Boost (1.83 or newer).
+
+The table below is only useful to build older versions of the cores.
+
 | CMake Version | Boost Version | OS                       | Success? |
 | :-----------: | :-----------: | :----------------------: | :------: |
 | 3.23.2        | 1.79          | Linux x86_64             | Yes      |

@@ -56,6 +56,6 @@ Bug reports for all expansions can be made [on the issue tracker on this reposit
 - [GUI designer for EventAI scripts, DBscripts, and other random parts of the DB](https://github.com/killerwife/cmangos-designer/releases/latest)
 - [Database editor for TC/AC/CMaNGOS](https://github.com/BAndysc/WoWDatabaseEditor)
 
-### CMake-to-Boost known compatibility table
+### Boost and CMake
 
-There have been reports of version mismatches between boost and cmake causing problems. If you encounter any such problems [check this list](https://github.com/cmangos/issues/wiki/CMake-to-Boost-Version-Compatibility-Table) and feel free to add the combination you were using.
+You do not have to install Boost, CMake downloads it. CMake 3.25 or newer is required. If you have problems, remove your BOOST_ROOT environment variable and check the [Installation Instructions](https://github.com/cmangos/issues/wiki/Installation-Instructions#own-boost).

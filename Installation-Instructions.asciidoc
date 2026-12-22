@@ -38,18 +38,17 @@ Software requirements (Windows)
 -------------------------------
 ### Install with https://chocolatey.org/install#individual[Chocolatey]:
 ```
-choco install -y git cmake make boost-msvc-14.1 vcredist-all mysql vscode dbeaver
+choco install -y git cmake make vcredist-all mysql vscode dbeaver
 ```
 Notes:
 
 - You'll need to add cmake to https://www.architectryan.com/2018/03/17/add-to-the-path-on-windows-10/[PATH] after installing. Default install location is `C:\Program Files\CMake\bin`.
-- You also need to add `BOOST_ROOT` to your environment variables. Boost is located in `C:/local/boost_SOMEVERSION`. For CMAKE versions 3.30 and later, must be set to `C:/local/boost_SOMEVERSION/libPLATFORM-msvc-COMPILERVERSION/cmake`.
+- Boost does not have to be installed, CMake downloads it. See <<own-boost,Boost>> if you want to use your own.
 
 ### Install manually:
 
  * https://git-scm.com/downloads[Git] - Ensure the "Windows Explorer Integration - Git Bash Here" option is enabled on the "Select Components" page of the install wizard in order to follow along with these instructions. The default options should be fine otherwise. __Alternatively, you can install (http://sourceforge.net/projects/gitextensions/files/latest/download)[Git Extensions] instead, which comes with Git, MySYSGit, and KDiff).__
- * https://cmake.org[CMake] is now used to generate visual studio project file as it's are not provided anymore. *Using version 3.22.1 or newer is encouraged.*
- * https://www.boost.org/users/download[Boost] is a set of libraries for the C++ programming language that provides support for tasks and structures such as linear algebra, pseudorandom number generation, multithreading, image processing, regular expressions, and unit testing. It contains 164 individual libraries. *Using version 1.75.0 or newer is encouraged.* If you see the error "Could NOT find Boost" in CMake, your version of Boost may be incompatible. Check the https://github.com/cmangos/issues/wiki/CMake-to-Boost-Version-Compatibility-Table[compatibility table].
+ * https://cmake.org[CMake] is now used to generate visual studio project file as it's are not provided anymore. *Version 3.25 or newer is required.*
  * Visual C++ 2022 or newer: https://www.visualstudio.com/downloads/[Visual Studio Downloads] (https://www.visualstudio.com/vs/community/[Visual Studio Community] 2022 is recommended, but Express 2022 for Desktop will also do the job and is free, it is however not as good a choice for open source development as CE (Community Edition).
  * Any MySQL server such as http://dev.mysql.com/downloads/mysql[MySQL server community edition] or http://www.apachefriends.org/en/xampp.html[XAMPP]. 
  * Any MySQL client (optional, for easy database access) such as http://dev.mysql.com/downloads/workbench/[MySQL Workbench], https://www.webyog.com/[SQLyog], or https://dbeaver.io/[DBeaver]
@@ -60,15 +59,21 @@ You can find https://youtu.be/drnlf4UMZ1w[a video here] of how to install Git, V
 Software requirements (*nix)
 ----------------------------
 
-You will need Git, GCC, CMake, MySQL, Boost and a few libraries.
+You will need Git, GCC, *CMake 3.25 or newer*, OpenSSL 3.0 or newer, a MySQL or MariaDB server and a few libraries.
 
-### Ubuntu (20.04)
+Boost and the MySQL client library do not have to be installed. CMake downloads Boost, which also provides the connection to the database.
 
-  sudo apt install build-essential gcc g++ automake git-core autoconf make patch libmysql++-dev mysql-server libtool libssl-dev grep binutils zlibc libbz2-dev cmake libboost-all-dev libicu-dev
+### Ubuntu (24.04)
+
+  sudo apt install build-essential gcc g++ automake git autoconf make patch mysql-server libtool libssl-dev grep binutils zlib1g-dev libbz2-dev cmake
 
 ### Ubuntu (22.04)
 
-  sudo apt install build-essential gcc g++ automake git-core autoconf make patch libmysql++-dev mysql-server libtool libssl-dev grep binutils zlib1g-dev libbz2-dev cmake libboost-all-dev libicu-dev
+  sudo apt install build-essential gcc g++ automake git autoconf make patch mysql-server libtool libssl-dev grep binutils zlib1g-dev libbz2-dev
+
+The CMake package of Ubuntu 22.04 (3.22) is too old. Install a newer one, for example with snap:
+
+  sudo snap install cmake --classic
 
 Default GCC 11 versions present in Ubuntu 22.04 (11.2 and 11.3) contain internal compiler bug, which prevents building CMaNGOS.
 While GCC 11.3 is known to work for some users, it is recommended to upgrade your default compiler version to GCC 12 to avoid potential problems, although some reports indicate that the bug is present for GCC 12 as well:
@@ -76,28 +81,26 @@ While GCC 11.3 is known to work for some users, it is recommended to upgrade you
   sudo apt install g++-12
   sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-12 12 --slave /usr/bin/g++ g++ /usr/bin/g++-12
 
-### Debian
+### Debian (12 or newer)
 
-  apt install grep build-essential gcc g++ automake git-core autoconf make patch cmake libmariadb-dev libmariadb-dev-compat mariadb-server libtool libssl-dev binutils zlibc libc6 libbz2-dev subversion libboost-all-dev
+  apt install grep build-essential gcc g++ automake git autoconf make patch cmake mariadb-server libtool libssl-dev binutils zlib1g-dev libc6 libbz2-dev
 
 ### Fedora
   dnf install epel-release
-  dnf install git make cmake gcc g++ mariadb-server mariadb-devel libtool boost-devel boost-static zlib-ng-compat-devel zlib-ng-compat-static
+  dnf install git make cmake gcc g++ mariadb-server libtool openssl-devel bzip2-devel zlib-ng-compat-devel zlib-ng-compat-static
 
 ### RockyLinux/AlmaLinux/Oracle Linux
   dnf config-manager --set-enabled crb
-  dnf install git make cmake gcc g++ mariadb-server mariadb-devel libtool boost-devel boost-static zlib-ng-compat-devel zlib-ng-compat-static
+  dnf install git make cmake gcc g++ mariadb-server libtool openssl-devel bzip2-devel zlib-ng-compat-devel zlib-ng-compat-static
 
 ### Arch Linux
 
-  pacman -Syu base-devel git cmake mariadb mariadb-libs boost boost-libs
+  pacman -Syu base-devel git cmake mariadb openssl bzip2
 
-_Note: precompiled headers require a cmake that is version 3.16 or newer. You can compile from source or get binary releases on this page:_
+_Note: CMaNGOS requires CMake 3.25 or newer, you can check yours with `cmake --version`. If the package of your distribution is older, you can get binary releases on this page:_
 https://cmake.org/download/
 
 _Note: Some distributions ship with very old but guaranteed stable packages. CMaNGOS may require more recent versions of these packages._
-
-_Note: CMaNGOS links against static Boost libraries. Make sure you have static Boost libraries installed._
 
 Software requirements (MacOS)
 ----------------------------
@@ -107,7 +110,7 @@ You will need https://developer.apple.com/xcode/[Xcode] and https://brew.sh/[Hom
 Install dependencies as follows
 
   xcode-select --install
-  brew install cmake boost mysql@5.7
+  brew install cmake openssl mysql
 
 Essentials
 ----------
@@ -258,76 +261,29 @@ For *nix, MacOS, or cmake compile we suggest creating an additional ++build++ fo
 Compiling CMaNGOS
 -----------------
 
-Installing and Configuring boost (*nix and MacOS)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-The CMaNGOS cmake scripts should automatically detect the location of your boost installation, and configure the build accordingly.  If it is not detected, please ensure that your BOOST_ROOT environment variable is set properly.
+Boost
+~~~~~
+*You do not have to install Boost.* CMake downloads the version CMaNGOS is tested with (Boost 1.93.0, about 55 MB) the first time you configure, and builds the few libraries that are needed together with the server. This is the same on Windows, *nix and MacOS, and you only need an internet connection for the first configuration of a build folder.
 
-On most *nix you just have to install boost development libraries from your distribution package repositories.
+If you followed an older version of this guide, you can remove the BOOST_ROOT and BOOST_LIBRARYDIR environment variables.
 
-On Debian and Ubuntu you can simply install the ++libboost-all-dev++ meta-package. On Fedora there should be a package named ++boost-devel++ (untested). If you followed the https://github.com/cmangos/issues/wiki/Installation-Instructions#software-requirements-nix[Software requirements (*nix)] step above you should have the respective package installed already.
+[[own-boost]]
+Using your own Boost (optional)::
 
-On MacOS, add the boost path as an environment variable
+You can use a Boost that is already on your system. It has to be *version 1.83 or newer*, with its CMake files (++BoostConfig.cmake++) and the compiled libraries ++filesystem++, ++program_options++ and ++thread++ (and ++charconv++ from Boost 1.85 on). Choose one of these options:
 
-  echo "export DYLD_LIBRARY_PATH=/usr/local/opt/boost/lib:DYLD_LIBRARY_PATH" >> ~/.zshrc"
-  source ~/.zshrc
-
-For instructions on how to compile boost from source code or general information, see the boost http://www.boost.org/more/getting_started/index.html[Getting Started] guide.
-
-Installing and Configuring boost (Windows)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Video Guide::
-
-- https://youtu.be/lxHTOM9KZak[Download prebuild boost binaries]
-- https://youtu.be/uBe2GIW0Af4[Set BOOST_ROOT environment variable]
-
-Step-by-step Guide::
-
-- Go to https://sourceforge.net/projects/boost/files/boost-binaries
-- *Or* https://cmangos.net/archive/showthread.php?tid=7365[compile yourself]
- * boost version older than 1.66 will throw "unknown compiler" errors when using VS 2017, ignore it.
-- Download the correct version as indicated in the table below *or* the ++boost_x_xx_x-bin-msvc-all-32-64.7z++ (the x_xx_x part is the boost version). If you need the Win32 or x64 version depends on what architecture you would like your compiled server executable to use. For most people x64 is fine.
- * Note: *This has nothing to do with your Windows version*, apart from the fact that 64bit executables will not run on a 32bit Windows. It is very unlikely you have a 32bit OS but if you want to make sure that you have a 64bit one press <Win>+<Pause>.
- *  Note: You can install both the Win32 and the x64 binaries into the same directory, in case you want to switch build architectures. Visual Studio will automatically select the correct version.
-
-[width="40%",cols=">s,^2e,^2e",frame="topbot",options="header"]
+[cols="2,3",options="header"]
 |======================
-|         |Win32                         |x64
-|VS 2015  |boost_x_xx_x-msvc-14.0-32.exe |boost_x_xx_x-msvc-14.0-64.exe
-|VS 2017  |boost_x_xx_x-msvc-14.1-32.exe |boost_x_xx_x-msvc-14.1-64.exe
-|VS 2022  |boost_x_xx_x-msvc-14.3-32.exe |boost_x_xx_x-msvc-14.3-64.exe
+|Option                                          |Boost that is used
+|++-DBOOST_ROOT=/path/to/boost++                 |The one in this folder. The BOOST_ROOT environment variable works too.
+|++-DBoost_DIR=/path/to/lib/cmake/Boost-1.xx.0++ |The one whose ++BoostConfig.cmake++ is in this folder.
+|++-DSYSTEM_BOOST=ON++                           |The one installed by the packages of your system.
 |======================
 
-- Install the downloaded binaries.
-- Go to the *PC Properties* (press *<Win>+<Pause>*)
-- Click on *Advanced System Settings*
-- Click on *Environment Variables*
-- At the bottom under *System variables* click *New*
- * Name: *BOOST_ROOT*
- * Value: *C:\local\boost_x_xx_x* _Replace the x with the version number you downloaded, e.g. boost_1_75_0._
-+
---
-  - If you changed the path while installing the binaries, you will have to do that here as well.
---
- * Confirm
-- To make sure all programs are aware of the added environment variable reboot your system.
-- PARTICULARITY: If CMake can't find boost itself due to recent CMake changes, modify BOOST_DIR in CMake with the boost folder which contains "Boostconfig.cmake": Ex: "C:\local\boost_1_91_0\lib64-msvc-14.5\cmake\Boost-1.91.0"
-
-Additional remarks regarding boost for advanced users (Windows)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-If you are not using cmake, the built-in project files assume that BOOST_ROOT environment variable is set.
-
-If you have already boost in another folder schema you can also define 'BOOST_LIBRARYDIR' to point to the right folder. Then only win32 or x64 will work according to the file you have on that folder. Point BOOST_LIBRARYDIR to the folder where the dll and lib files are, usually a subfolder of your boost root folder, e. g. the subfolder lib32-msvc-14.1.
-
-If you are using cmake to generate a solution and project files, the CMaNGOS cmake scripts should automatically detect the location of your boost installation, and configure the build accordingly.  If it is not detected, please ensure that your BOOST_ROOT environment variable is set properly.
-
-For instructions on how to compile boost from source code or general information, see the boost http://www.boost.org/more/getting_started/index.html[Getting Started] guide.
-
-Note: In a typical boost installation environment with Visual Studio, the user will configure their Visual Studio property sheets to point to the boost installation.  This will allow boost to be found by all projects on that system.  For information on configuring property sheets, look https://msdn.microsoft.com/en-us/library/669zx6zc.aspx[here].
-
-If you're experiencing issues with CMake (The following Boost libraries could not be found), you will have to rename folder in boost directory.
-
- (boost\lib32-msvc-14.1 -> boost\lib)
+- CMake prints which Boost it uses, for example ++Boost: using 1.93.0 downloaded++ or ++Boost: using 1.83.0 from BOOST_ROOT++.
+- If your Boost is too old, CMake shows a warning and downloads Boost instead.
+- If there is no usable Boost where you pointed to, CMake stops and tells you why.
+- Static libraries are used by default. If your Boost only has shared libraries, add ++-DBoost_USE_STATIC_LIBS=OFF++.
 
 Compiling CMaNGOS (Windows)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -337,7 +293,7 @@ A https://youtu.be/KlRM18SVCQA[video] of the build process is now available.
 * Set the source bin to C:\Mangos\mangos
 * Set the destination folder to C:\Mangos\mangos\bin\buildir (create that folder if it doesn't exist)
 * Tick 'BUILD_EXTRACTORS' in CMake (Buildings / Cameras / dbc / maps / mmaps / vmaps)
-* Click 'Configure' button and set your compiler version and platform (note: platform is set to Win32 by default. Set it to x64 if you're using 64bit Windows.)
+* Click 'Configure' button and set your compiler version and platform. Boost is downloaded at this step, so it takes a little longer the first time (note: platform is set to Win32 by default. Set it to x64 if you're using 64bit Windows.)
 * Select your options then click another time on 'Configure' button
 * Click 'Generate' button
 * If you get any errors messages run File -> Delete Cache and try to configure CMake again.
@@ -345,13 +301,12 @@ A https://youtu.be/KlRM18SVCQA[video] of the build process is now available.
 * Wait for Visual Studio to finish loading.
 * Open the menu "Build" -> "Configuration Manager"
   - Choose "Release" in the drop down box for "Active Solution Configuration"
-  - The drop down box "Active Solution Platform" should be set to "Win32" by default. Change it to "x64" if you want to compile 64bit executables. (This setting has to correspond with the boost version you installed.)
+  - The drop down box "Active Solution Platform" should be set to "Win32" by default. Change it to "x64" if you want to compile 64bit executables.
   - Close the window
 * Click the menu "Build" -> "Build Solution"
   - This will take some time.
   - You might get some warning messages. Don't worry about it, that's normal.
   - You must not get any error messages, although if you do so, you could click the menu "Build" -> "Clean Solution" to restart the compile.
-  - If you get error messages saying some boost files cannot be found, you may need to restart your Visual Studio and/or your computer for the environment variables to be set.
 
 If you cannot solve an error, please join the discord to ask for help
 
@@ -377,6 +332,8 @@ We assume you have followed the instructions above and cloned the core repositor
   - Switch compiler (for problems such as the internal compiler error in gcc 11/12):
     ** ++-DCMAKE_C_COMPILER=/path/to/compiler++
     ** ++-DCMAKE_CXX_COMPILER=/path/to/compiler++
+  - On MacOS, add ++-DOPENSSL_ROOT_DIR=$(brew --prefix openssl)++
+  - To use your own Boost instead of the downloaded one, see <<own-boost,Boost>>
   - *Examples:*
     ** Just want to compile CMaNGOS (e.g. for updates)
 
@@ -709,6 +666,8 @@ Most important to configure are the database settings. You will need this if you
 
 These settings are relatively self-explanatory. You should pay attention mainly to the values of "LoginDatabaseInfo", "WorldDatabaseInfo", and "CharacterDatabaseInfo" found in your mangosd and realmd configuration files.
 
+They have the form ++hostname;port;username;password;database++. The host name is always reached over TCP, `localhost` included. To use a UNIX socket on *nix or MacOS, write a dot instead of the host name and the path of the socket instead of the port: ++.;/var/run/mysqld/mysqld.sock;mangos;mangos;tbcmangos++. Windows named pipes are not supported.
+
 
 (OPTIONAL) Update realmd.realmlist
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -867,6 +826,14 @@ Note that if this account is GM-Account, you can use lots of nice commands to ge
 
 == Troubleshooting
 
+* CMake stops with `CMake 3.25 or higher is required`:
+  - Update CMake, see the software requirements at the top of this page.
+* CMake warns that your Boost is too old, or stops because it found no usable Boost:
+  - A `BOOST_ROOT` variable is set, often by an older version of this guide. Remove it, then CMake downloads Boost.
+* CMake cannot download Boost:
+  - Check your internet connection and proxy, and that https://github.com is reachable. You can also <<own-boost,use your own Boost>>.
+* The server stops with `the connection to the MySQL server is lost`:
+  - This is intended. Without its database the server cannot save anything, so it stops instead of losing the progress of the players. Check your database server, then start CMaNGOS again.
 * Server crashes immediately after boot or on login:
   - This can happen if OpenSSL 3 is used on the system but CMaNGOS was not compiled with support for it, or if legacy providers are disabled in the OpenSSL configuration.
 * Stuck in the login screen:

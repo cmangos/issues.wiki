@@ -41,5 +41,5 @@ Don't forget that we are volunteers and donating our spare time to the project, 
 [0]: http://www.catb.org/~esr/faqs/smart-questions.html
 [1]: https://github.com/cmangos/issues/issues/new/choose
 [2]: https://support.discordapp.com/hc/en-us/articles/210298617-Markdown-Text-101-Chat-Formatting-Bold-Italic-Underline-
-[3]: https://github.com/cmangos/issues/wiki/Installation-Instructions#own-boost
+[3]: https://github.com/cmangos/issues/wiki/Installation-Instructions#boost
 [4]: https://duckduckgo.com/?q=how+to+use+gdb&t=ffab&ia=web

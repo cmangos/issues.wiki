@@ -34,7 +34,7 @@ As for content completeness, again it is impossible to say which is best. We'd l
 ### I have issues with BOOST during compilation / CMake generation steps!
 * You no longer have to install Boost, CMake downloads it. Remove the BOOST_ROOT and BOOST_LIBRARYDIR environment variables, delete your build folder and configure again.
 * CMake 3.25 or newer is required.
-* If you want to use your own Boost, see the [Installation Instructions](https://github.com/cmangos/issues/wiki/Installation-Instructions#own-boost).
+* If you want to use your own Boost, see the [Installation Instructions](https://github.com/cmangos/issues/wiki/Installation-Instructions#boost).
 
 ### My server stopped with "the connection to the MySQL server is lost"
 * This is intended: without its database the server cannot save anything, so it stops. Check your database server, then start CMaNGOS again.

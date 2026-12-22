@@ -43,7 +43,7 @@ choco install -y git cmake make vcredist-all mysql vscode dbeaver
 Notes:
 
 - You'll need to add cmake to https://www.architectryan.com/2018/03/17/add-to-the-path-on-windows-10/[PATH] after installing. Default install location is `C:\Program Files\CMake\bin`.
-- Boost does not have to be installed, CMake downloads it. See <<own-boost,Boost>> if you want to use your own.
+- Boost does not have to be installed, CMake downloads it. See <<boost,Boost>> if you want to use your own.
 
 ### Install manually:
 
@@ -267,7 +267,6 @@ Boost
 
 If you followed an older version of this guide, you can remove the BOOST_ROOT and BOOST_LIBRARYDIR environment variables.
 
-[[own-boost]]
 Using your own Boost (optional)::
 
 You can use a Boost that is already on your system. It has to be *version 1.83 or newer*, with its CMake files (++BoostConfig.cmake++) and the compiled libraries ++filesystem++, ++program_options++ and ++thread++ (and ++charconv++ from Boost 1.85 on). Choose one of these options:
@@ -333,7 +332,7 @@ We assume you have followed the instructions above and cloned the core repositor
     ** ++-DCMAKE_C_COMPILER=/path/to/compiler++
     ** ++-DCMAKE_CXX_COMPILER=/path/to/compiler++
   - On MacOS, add ++-DOPENSSL_ROOT_DIR=$(brew --prefix openssl)++
-  - To use your own Boost instead of the downloaded one, see <<own-boost,Boost>>
+  - To use your own Boost instead of the downloaded one, see <<boost,Boost>>
   - *Examples:*
     ** Just want to compile CMaNGOS (e.g. for updates)
 
@@ -831,7 +830,7 @@ Note that if this account is GM-Account, you can use lots of nice commands to ge
 * CMake warns that your Boost is too old, or stops because it found no usable Boost:
   - A `BOOST_ROOT` variable is set, often by an older version of this guide. Remove it, then CMake downloads Boost.
 * CMake cannot download Boost:
-  - Check your internet connection and proxy, and that https://github.com is reachable. You can also <<own-boost,use your own Boost>>.
+  - Check your internet connection and proxy, and that https://github.com is reachable. You can also <<boost,use your own Boost>>.
 * The server stops with `the connection to the MySQL server is lost`:
   - This is intended. Without its database the server cannot save anything, so it stops instead of losing the progress of the players. Check your database server, then start CMaNGOS again.
 * Server crashes immediately after boot or on login:

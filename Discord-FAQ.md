@@ -58,4 +58,4 @@ Bug reports for all expansions can be made [on the issue tracker on this reposit
 
 ### Boost and CMake
 
-You do not have to install Boost, CMake downloads it. CMake 3.25 or newer is required. If you have problems, remove your BOOST_ROOT environment variable and check the [Installation Instructions](https://github.com/cmangos/issues/wiki/Installation-Instructions#own-boost).
+You do not have to install Boost, CMake downloads it. CMake 3.25 or newer is required. If you have problems, remove your BOOST_ROOT environment variable and check the [Installation Instructions](https://github.com/cmangos/issues/wiki/Installation-Instructions#boost).
